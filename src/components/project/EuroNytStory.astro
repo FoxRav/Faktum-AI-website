@@ -1,0 +1,73 @@
+---
+import type { Locale } from '../../i18n/config';
+import { headlines, sources } from '../../data/euroNytExample';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const en = locale === 'en';
+---
+
+<figure id={en ? 'headline' : 'otsikko'} data-euro-story
+  class="min-w-0 scroll-mt-24 self-start overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] lg:sticky lg:top-24">
+  <figcaption class="flex flex-wrap items-center justify-between gap-3 p-5 sm:px-7">
+    <span class="text-sm font-semibold">{en ? 'Published headline' : 'Julkaistu otsikko'}</span>
+    <label hidden>
+      <span class="sr-only">{en ? 'Headline language' : 'Otsikon kieli'}</span>
+      <select class="min-h-11 rounded-lg border border-slate-500 bg-[var(--color-bg)] px-3 font-semibold text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-400">
+        {headlines.map(({ lang, name }) => <option lang={lang} value={lang} selected={lang === locale}>{name}</option>)}
+      </select>
+    </label>
+  </figcaption>
+  <div class="bg-[#f6f3eb] p-5 text-[#1a1b1b] sm:p-7">
+    <div class="flex flex-wrap items-center justify-between gap-x-3 border-b-4 border-double pb-2">
+      <span class="font-serif text-2xl font-bold tracking-tight">Euro<span class="text-[#b73528]">Nyt</span></span>
+      <time datetime="2026-12-24" class="text-sm font-semibold">{en ? '24 Dec 2026' : '24.12.2026'}</time>
+    </div>
+    <p class="mt-4 text-xs font-semibold tracking-wider uppercase text-[#9a3627]">
+      {en ? 'French election · 9 sources · 6 countries' : 'Ranskan vaalit · 9 lähdettä · 6 maata'}
+    </p>
+    <div aria-live="polite" aria-atomic="true" class="mt-3 font-serif text-2xl leading-tight font-bold tracking-tight [overflow-wrap:anywhere] sm:text-[1.7rem]">
+      {headlines.map(({ lang, title }) => <p lang={lang} hidden={lang !== locale}>{title}</p>)}
+    </div>
+    <noscript>
+      <details class="mt-4">
+        <summary class="cursor-pointer font-semibold">{en ? 'Other headline languages' : 'Otsikko muilla kielillä'}</summary>
+        {headlines.filter(item => item.lang !== locale).map(({ lang, name, title }) => (
+          <p lang={lang} class="mt-3 [overflow-wrap:anywhere]"><strong>{name}</strong> · {title}</p>
+        ))}
+      </details>
+    </noscript>
+    <h3 class="mt-6 border-t border-stone-400 pt-4 text-base font-bold">
+      {en ? 'How three outlets described May Day' : 'Miten kolme mediaa kuvasi vappua?'}
+    </h3>
+    <ul class="mt-2 divide-y divide-stone-300">
+      {sources.map(({ outlet, lang, phrase, gloss, url }) => (
+        <li class="py-2.5 last:pb-0">
+          <a class="text-sm font-semibold text-[#075965] underline underline-offset-2 hover:text-black focus-visible:outline-black"
+            href={url} rel="external noopener noreferrer" target="_blank">
+            {outlet} <span aria-hidden="true">↗</span>
+          </a>
+          <p lang={lang} class="mt-1 font-serif text-lg leading-snug [overflow-wrap:anywhere]">{phrase}</p>
+          <p class="text-sm text-stone-700">{gloss[locale]}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</figure>
+
+<script>
+  const story = document.querySelector<HTMLElement>('[data-euro-story]');
+  if (story) {
+    const select = story.querySelector('select')!;
+    const titles = story.querySelectorAll<HTMLParagraphElement>('[aria-live] p[lang]');
+    function showHeadline() {
+      for (const title of titles) title.toggleAttribute('hidden', title.lang !== select.value);
+    }
+    select.addEventListener('change', showHeadline);
+    showHeadline();
+    story.querySelector('label')!.hidden = false;
+  }
+</script>

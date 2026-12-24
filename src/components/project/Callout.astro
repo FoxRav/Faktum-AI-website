@@ -10,7 +10,7 @@ const { callout, locale } = Astro.props;
 const isEn = locale === 'en';
 ---
 
-<section class="mb-12">
+<section id={callout.id} class="mb-12 scroll-mt-24">
   <div class="rounded-xl border border-cyan-500/30 bg-[var(--color-bg-elevated)] p-6 sm:p-8">
     <h2 class="font-sans text-xl font-bold tracking-tight text-cyan-300">
       {callout.heading}
@@ -20,6 +20,16 @@ const isEn = locale === 'en';
         <p>{para}</p>
       ))}
     </div>
+    {callout.examples && (
+      <dl class="mt-5 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] font-sans text-base">
+        {callout.examples.map(({ title, text }) => (
+          <div class="grid gap-1 py-4 sm:grid-cols-[10rem_1fr] sm:gap-5">
+            <dt class="font-semibold text-[var(--color-text)]">{title}</dt>
+            <dd class="text-[var(--color-text-dim)]">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
     {callout.cta && callout.cta.href && (
       <div class="mt-6">
         <a

@@ -39,7 +39,7 @@ export interface ProjectDetail {
   problem?: string;
   solution: string;
   solutionTitle?: string;
-  steps?: { heading: string; items: string[] };
+  steps?: { heading: string; items: { title: string; text: string }[] };
   conversation?: { heading: string; body: string[] };
   audience: string[];
   technical: string;
@@ -49,8 +49,10 @@ export interface ProjectDetail {
   nextStep?: string;
   cta?: ProjectCTA;
   callout?: {
+    id?: string;
     heading: string;
     body: string[];
+    examples?: { title: string; text: string }[];
     cta?: ProjectCTA;
     contactText?: string;
   };
@@ -280,68 +282,85 @@ export const projects: Project[] = [
     locales: {
       fi: {
         title: 'EuroNyt',
-        description: 'Euroopan tärkeimmät uutiset joka aamu ja vertailu siitä, miten eri maiden mediat niistä kertovat. Maksutta 11 kielellä.',
+        description: 'EuroNyt julkaisee aamun uutiset täysin automaattisesti 11 kielellä. Samalla tekniikalla voimme automatisoida yrityksesi tiedonkeruun.',
         status: 'Julkaistu uutispalvelu',
         imageAlt: 'EuroNyt – eurooppalainen uutispalvelu 11 kielellä',
         logoAlt: 'EuroNyt-logo',
         detail: {
-          lead:
-            'Eurooppa, monta näkökulmaa. EuroNyt kertoo joka aamu, mistä Euroopassa uutisoidaan, ja näyttää, miten eri maiden mediat kertovat samasta tapahtumasta.',
+          lead: 'EuroNytin aamunumero syntyy täysin automaattisesti. Järjestelmä kerää uutisia 15 maasta, vertailee lähteitä ja julkaisee jutut 11 kielellä.',
+          commercialLead: 'FaktumAI rakentaa tilaustyönä työkaluja tiedonkeruuseen, verkkosivujen kaapimiseen ja tiedonlouhintaan.',
           serviceLink: {
-            label: 'Tutustu EuroNytiin',
-            href: 'https://euronyt.eu/',
+            label: 'Automatisoi tiedonkeruu',
+            href: '#tiedonkeruu',
           },
-          whatItIs:
-            'EuroNyt on FaktumAI:n kehittämä eurooppalainen uutispalvelu. Se seuraa yli 50 mediaa 15 maassa, poimii päivän puhutuimmat aiheet ja kertoo, miten niistä eri maissa uutisoidaan.\n\nUusi numero ilmestyy joka aamu 11 kielellä: suomeksi, englanniksi, saksaksi, ranskaksi, espanjaksi, italiaksi, puolaksi, hollanniksi, ruotsiksi, portugaliksi ja venäjäksi.',
-          pricing: {
-            title: 'Hinta',
-            price: 'Maksuton',
-            license: 'Ei tiliä eikä maksumuuria',
-            body: 'Uusin numero ja koko arkisto ovat vapaasti luettavissa. Numeron voi tilata myös sähköpostiin joka aamuksi.',
-          },
-          solutionTitle: 'Sama tapahtuma, eri sanat',
-          solution:
-            'Samasta tapahtumasta kerrotaan eri maissa eri tavoin. EuroNyt kokoaa erot yhteen juttuun: mitä tapahtui, mitä eri maiden mediat painottivat ja millä sanoilla ne siitä kertoivat.\n\nJouluaattona 2026 pääjuttu kertoi Ukrainan tulitauosta. Venäläinen Vedomosti kirjoitti ”erikoisoperaation alueesta”, saksalainen Der Spiegel Venäjän ja Ukrainan sodasta ja puolalainen TVN24 Venäjän sodasta Ukrainaa vastaan. EuroNyt näyttää eron mutta ei anna medioille poliittisia leimoja.',
+          whatItIs: 'Miksi Ranska aikaisti presidentinvaalejaan viikolla? Tanskan DR nosti esiin vapun levottomuudet, ukrainalainen UNIAN ammattiliittojen marssit. EuroNytin jouluaaton jutussa lukija näki, miten sanavalinnat erosivat.',
           steps: {
-            heading: 'Näin numero syntyy',
+            heading: 'Näin Ranskan vaaliuutinen syntyi',
             items: [
-              'Järjestelmä kerää medioiden julkisista uutissyötteistä otsikot, ingressit, ajat ja linkit.',
-              'Samaa tapahtumaa koskevat uutiset yhdistetään kielestä riippumatta. Numeroon valitaan enintään seitsemän aihetta, joista on uutisoitu eniten ja useimmissa maissa.',
-              'Tekoäly kirjoittaa jokaisesta aiheesta jutun lähteiden pohjalta.',
-              'Ohjelma tarkistaa, että jokaisella kappaleella on lähde ja että vertaillut sanavalinnat löytyvät lähteistä. Puutteelliset kohdat poistetaan.',
-              'Jutut käännetään kymmenelle kielelle, kuvitetaan ja julkaistaan.',
+              {
+                title: 'Ohjelma keräsi aineiston',
+                text: 'EuroNyt poimi DR:n ja muiden medioiden julkisista uutissyötteistä otsikot, lyhyet ingressit, julkaisuajat ja linkit. Sama linkki otettiin mukaan vain kerran. Aamunumeron 24.12.2026 aineistossa oli 1 127 uutista 52 mediasta ja 15 maasta.',
+              },
+              {
+                title: 'Tekoäly yhdisti uutiset aiheittain',
+                text: 'Tekoäly valitsi seitsemän aihetta. Se suosi aiheita, joista uutisoitiin monessa maassa. Vaalijuttuun se kokosi yhdeksän lähdejuttua kahdeksasta mediasta ja kuudesta maasta.',
+              },
+              {
+                title: 'Tekoäly kirjoitti jutun suomeksi',
+                text: 'Vaalipäivistä kertova avauskappale perustui neljään lähteeseen. Seuraavassa kappaleessa tekoäly selitti vapun merkityksen. Se poimi myös DR:n ilmauksen ”1. maj-uro” sanavertailuun ja selitti sen suomeksi.',
+              },
+              {
+                title: 'Ohjelma tarkisti viitteet ja sanavalinnat',
+                text: 'Ohjelma varmisti, että jokaisella kappaleella oli lähdeviite ja että ”1. maj-uro” löytyi DR:n omasta syötteestä. Jos ilmaus puuttuu lähteen otsikosta ja ingressistä, ohjelma poistaa sen vertailusta.',
+              },
+              {
+                title: 'Juttu sai kymmenen käännöstä ja kuvituksen',
+                text: 'Tekoäly käänsi jutun ja piirsi satiirisen sarjakuvan. Ohjelma tarkisti käännösten rakenteen ja liitti kaikkiin kieliversioihin samat lähdelinkit.',
+              },
+              {
+                title: 'Juttu päätyi verkkoon ja uutiskirjeeseen',
+                text: 'EuroNyt julkaisi numeron verkossa, päivitti RSS-syötteet ja ilmoitti uusista sivuista hakukoneille. Vaalijuttu oli mukana suomenkielisessä uutiskirjeessä. Facebookissa ja Blueskyssa järjestelmä jakoi numeron pääjutun.',
+              },
             ],
           },
+          solutionTitle: 'Mitä ihminen päättää?',
+          solution: 'Ihminen valitsee seurattavat mediat, määrittelee julkaisusäännöt ja päättää, mitkä työvaiheet automatisoidaan. Hän myös valvoo keskustelua. Yksittäiset jutut julkaistaan ilman ihmisen ennakkohyväksyntää.',
           audience: [
-            'Uutisten seuraajat: Euroopan tapahtumat muustakin kuin oman maan näkökulmasta.',
-            'Toimittajat ja viestijät: aamun katsaus siihen, mistä muissa maissa puhutaan.',
-            'Opettajat ja opiskelijat: aineistoa medialukutaitoon ja kieltenopetukseen.',
-            'Monikieliset ja ulkomailla asuvat lukijat: sama numero omalla kielellä.',
+            'Lukija voi verrata eri maiden uutisointia omalla kielellään.',
+            'Toimittaja tai viestijä voi siirtyä jutusta suoraan alkuperäisiin lähteisiin.',
+            'Opettaja voi havainnollistaa, miten sanavalinnat vaikuttavat uutisen sävyyn.',
           ],
-          technicalTitle: 'Lähteet ja tekoäly',
-          technical:
-            'Jokaisen kappaleen alla on linkit alkuperäisiin juttuihin, joten lukija voi tarkistaa, mihin teksti perustuu. EuroNyt ei kopioi medioiden tekstejä tai kuvia eikä ohita maksumuureja.\n\nTekstit kirjoitetaan tekoälyn avulla, ja se kerrotaan jokaisessa numerossa. Juttujen sarjakuvat on merkitty tekoälyllä piirretyksi satiiriksi. Virheet korjataan näkyvästi.',
-          automation: {
-            heading: 'Automaattinen julkaisuketju',
-            body: [
-              'Koko ketju toimii automaattisesti uutissyötteiden keruusta julkaisuun, ja valmis numero syntyy noin 20 minuutissa. Sama ajo lähettää uutiskirjeen ja jakaa pääjutun sosiaalisessa mediassa.',
-              'EuroNyt näyttää käytännössä, millaista automaatiota FaktumAI rakentaa: paljon lähteitä, monta kieltä ja lopputulos, jonka voi tarkistaa.',
-            ],
-          },
+          technicalTitle: 'Missä automaation rajat kulkevat?',
+          technical: 'Ohjelma tarkistaa lähdeviitteet ja sanavertailun ilmaukset. Se ei pysty ratkaisemaan, onko väite tosi tai tulkinta oikea. Lukija pääsee jokaisen kappaleen alta alkuperäisiin juttuihin, ja korjaukset näkyvät numeron yhteydessä.\n\nKappale jää pois, jos sillä ei ole kelvollista lähdeviitettä. Jos uutisia on alle 30 tai yksikään juttu ei läpäise tarkistuksia, edellinen numero jää näkyviin. Kuvituksen epäonnistuminen ei estä julkaisua.',
           callout: {
-            heading: 'Asiakaskohtaiset ratkaisut',
+            id: 'tiedonkeruu',
+            heading: 'Mitä tietoa keräät yhä käsin?',
             body: [
-              'Samaa tekniikkaa voi soveltaa organisaation omaan mediaseurantaan: valitut lähteet, aiheet ja kielet sekä säännöllinen katsaus, jossa jokainen tieto johtaa lähteeseen.',
-              'Lähteistä, toiminnoista ja hinnasta sovitaan erikseen.',
+              'EuroNyt lukee uutissyötteitä. Yrityksellesi voimme rakentaa järjestelmän, joka poimii tiedot sovituilta verkkosivuilta, rajapinnoista tai omista tiedostoistasi. Sinä päätät, mistä muutoksista haluat tiedon ja kenelle se toimitetaan.',
+            ],
+            examples: [
+              {
+                title: 'Hintaseuranta',
+                text: 'Ostaja saa ilmoituksen, kun tuotteen hinta tai saatavuus muuttuu toimittajan verkkosivuilla. Viestissä näkyvät vanha ja uusi tieto rinnakkain.',
+              },
+              {
+                title: 'Tarjouspyynnöt',
+                text: 'Myyntitiimi saa joka aamu listan yrityksen toimialaan ja alueeseen sopivista tarjouspyynnöistä määräaikoineen ja linkkeineen.',
+              },
+              {
+                title: 'Raporttien vertailu',
+                text: 'Johto näkee yhdestä koosteesta, missä toimipisteissä myynti jäi tavoitteesta ja kuinka paljon. Luvut poimitaan suoraan toimipisteiden raporteista.',
+              },
             ],
             cta: {
-              heading: 'Keskustellaan organisaatiosi tarpeista',
-              label: 'Keskustellaan organisaatiosi tarpeista',
+              heading: 'Kerro, mitä tietoa tarvitset',
+              label: 'Kerro, mitä tietoa tarvitset',
               href: contactPath('fi'),
             },
           },
           cta: {
             heading: 'Lue tämän päivän numero',
+            text: 'Uusin numero ja viimeisten 14 päivän numerot ovat vapaasti luettavissa. Voit lukea EuroNytiä ilman tiliä tai tilata aamunumeron sähköpostiisi.',
             label: 'Avaa EuroNyt',
             href: 'https://euronyt.eu/',
           },
@@ -349,68 +368,85 @@ export const projects: Project[] = [
       },
       en: {
         title: 'EuroNyt',
-        description: 'Europe’s top stories every morning, and how media in different countries report them. Free, in 11 languages.',
+        description: 'EuroNyt publishes the morning news in 11 languages automatically. We can use the same technology to automate data collection for your business.',
         status: 'Live news service',
         imageAlt: 'EuroNyt – European news service in 11 languages',
         logoAlt: 'EuroNyt logo',
         detail: {
-          lead:
-            'Europe, many perspectives. Every morning EuroNyt reports what Europe’s media are covering and shows how outlets in different countries tell the same story.',
+          lead: 'EuroNyt’s morning edition is fully automated. The system gathers news from 15 countries, compares coverage and publishes stories in 11 languages.',
+          commercialLead: 'FaktumAI builds custom data collection, web scraping and data mining tools using the same technology.',
           serviceLink: {
-            label: 'Explore EuroNyt',
-            href: 'https://euronyt.eu/en/',
+            label: 'Automate data collection',
+            href: '#data-collection',
           },
-          whatItIs:
-            'EuroNyt is a European news service developed by FaktumAI. It follows more than 50 outlets in 15 countries, picks the day’s most covered topics and reports how the media in different countries cover them.\n\nA new edition appears every morning in 11 languages: Finnish, English, German, French, Spanish, Italian, Polish, Dutch, Swedish, Portuguese and Russian.',
-          pricing: {
-            title: 'Pricing',
-            price: 'Free',
-            license: 'No account, no paywall',
-            body: 'The latest edition and the full archive are open to everyone. The edition can also be delivered by email every morning.',
-          },
-          solutionTitle: 'Same event, different words',
-          solution:
-            'The same event is reported differently from country to country. EuroNyt brings the differences into one story: what happened, what the media in different countries emphasised and which words they used.\n\nOn Christmas Eve 2026 the lead story covered the ceasefire in Ukraine. Russia’s Vedomosti wrote of the “special operation zone”, Germany’s Der Spiegel of the Russia–Ukraine war and Poland’s TVN24 of Russia’s war against Ukraine. EuroNyt shows the difference but does not give outlets political labels.',
+          whatItIs: 'Why did France move its presidential election forward by a week? Denmark’s DR highlighted the risk of unrest on May Day. Ukraine’s UNIAN focused on trade union marches. EuroNyt’s Christmas Eve story let readers compare the words each outlet used.',
           steps: {
-            heading: 'How an edition is made',
+            heading: 'How EuroNyt covered the French election',
             items: [
-              'The system collects headlines, standfirsts, times and links from the outlets’ public news feeds.',
-              'Reports of the same event are matched across languages. Up to seven topics are selected: those covered most, and in the most countries.',
-              'AI writes a story on each topic, based on the sources.',
-              'Software checks that every paragraph has a source and that the compared word choices are found in the sources. Anything that falls short is removed.',
-              'The stories are translated into ten languages, illustrated and published.',
+              {
+                title: 'The software collected the news feeds',
+                text: 'EuroNyt collected headlines, short summaries, timestamps and links from DR and other outlets’ public feeds. It removed duplicate links. The 24 December 2026 edition drew on 1,127 items from 52 outlets in 15 countries.',
+              },
+              {
+                title: 'AI grouped reports across languages',
+                text: 'AI chose seven topics, giving weight to how many countries covered each one. For the election story, it brought together nine reports from eight outlets in six countries.',
+              },
+              {
+                title: 'AI drafted the story in Finnish',
+                text: 'The opening paragraph on election dates drew on four sources. The next paragraph explained the significance of May Day. AI also picked out DR’s phrase “1. maj-uro” for comparison and explained it in Finnish.',
+              },
+              {
+                title: 'The software checked references and wording',
+                text: 'The software checked that each paragraph had a source and that “1. maj-uro” appeared in DR’s feed. It removes a phrase from the comparison if it cannot find it in the cited headline or summary.',
+              },
+              {
+                title: 'AI translated and illustrated the story',
+                text: 'AI translated the story into ten more languages and drew a satirical comic strip. The software checked the structure of each translation and kept the original links across all versions.',
+              },
+              {
+                title: 'The story reached the web and the newsletter',
+                text: 'EuroNyt published the edition online, updated its RSS feeds and notified search engines. The Finnish newsletter included the election story. The system shared the edition’s lead story on Facebook and Bluesky.',
+              },
             ],
           },
+          solutionTitle: 'What do people decide?',
+          solution: 'People choose the outlets, set the editorial rules, decide which tasks to automate and moderate the comments. Individual stories go live without prior human approval.',
           audience: [
-            'News readers: events in Europe from more than one country’s point of view.',
-            'Journalists and communicators: a morning overview of what other countries are talking about.',
-            'Teachers and students: material for media literacy and language teaching.',
-            'Multilingual readers and people living abroad: the same edition in their own language.',
+            'Readers can compare coverage from different countries in their own language.',
+            'Journalists and communications teams can follow the links to the original reporting.',
+            'Teachers can show how word choice changes the tone of a story.',
           ],
-          technicalTitle: 'Sources and AI',
-          technical:
-            'Under every paragraph are links to the original articles, so readers can check what the text is based on. EuroNyt does not copy the outlets’ texts or images and does not bypass paywalls.\n\nThe texts are written with the help of AI, and every edition says so. The comic strips are labelled as satire drawn by AI. Errors are corrected openly.',
-          automation: {
-            heading: 'Automated publishing',
-            body: [
-              'The whole process runs automatically, from collecting the news feeds to publishing, and an edition is ready in about 20 minutes. The same run sends the newsletter and shares the lead story on social media.',
-              'EuroNyt shows in practice the kind of automation FaktumAI builds: many sources, many languages and a result that can be checked.',
-            ],
-          },
+          technicalTitle: 'What are the limits of automation?',
+          technical: 'The software checks citations and the exact wording of the phrases being compared. It cannot establish whether a claim is true or an interpretation is sound. Each paragraph links to the original reporting, and corrections appear with the edition.\n\nThe system drops paragraphs without a valid citation. If there are fewer than 30 news items or no story passes the checks, the previous edition stays online. A story can still run if its illustration fails.',
           callout: {
-            heading: 'Solutions tailored to your organisation',
+            id: 'data-collection',
+            heading: 'What data do you still collect by hand?',
             body: [
-              'The same technology can be applied to an organisation’s own media monitoring: selected sources, topics and languages, and a regular overview in which every item leads to its source.',
-              'Sources, features and pricing are agreed separately.',
+              'EuroNyt reads news feeds. We can build a system for your business that extracts data from selected websites, APIs or your own files. You choose which changes matter and who should hear about them.',
+            ],
+            examples: [
+              {
+                title: 'Price monitoring',
+                text: 'Buyers get an alert when a supplier changes a product’s price or availability on its website. The message shows the old and new details side by side.',
+              },
+              {
+                title: 'Tender alerts',
+                text: 'Each morning, the sales team gets a shortlist of tenders matching its industry and region, complete with deadlines and links.',
+              },
+              {
+                title: 'Branch reports',
+                text: 'One summary shows management which branches fell short of their sales targets and by how much. The figures come directly from branch reports.',
+              },
             ],
             cta: {
-              heading: 'Discuss your organisation’s needs',
-              label: 'Discuss your organisation’s needs',
+              heading: 'Tell us what data you need',
+              label: 'Tell us what data you need',
               href: contactPath('en'),
             },
           },
           cta: {
             heading: 'Read today’s edition',
+            text: 'The latest edition and those of the past 14 days are open to everyone. Read EuroNyt without an account or subscribe to the morning email.',
             label: 'Open EuroNyt',
             href: 'https://euronyt.eu/en/',
           },

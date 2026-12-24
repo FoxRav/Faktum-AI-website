@@ -7,6 +7,8 @@ import { categoryPath } from '../../i18n/paths';
 import { t } from '../../i18n/ui';
 import ProjectSection from './ProjectSection.astro';
 import ProductionReference from './ProductionReference.astro';
+import EuroNytStory from './EuroNytStory.astro';
+import EuroNytRun from './EuroNytRun.astro';
 import SalePriceExample from './SalePriceExample.astro';
 import Callout from './Callout.astro';
 import Disclaimer from './Disclaimer.astro';
@@ -22,6 +24,7 @@ const p = projectLocale(project, locale);
 const detail: ProjectDetail = p.detail;
 const projectsHref = categoryPath(locale, 'projects');
 const isEn = locale === 'en';
+const isEuroNyt = project.slug === 'euronyt';
 
 function toHtml(value: string): string {
   return `<p>${value.replace(/\n\n/g, '</p><p>')}</p>`;
@@ -48,7 +51,7 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
     </nav>
 
     <div class="flex flex-col gap-8 lg:flex-row lg:items-start">
-      <div class={detail.productionReference ? 'w-40 shrink-0 sm:w-56 lg:w-64' : 'w-full lg:max-w-md'}>
+      <div class={isEuroNyt ? 'hidden lg:block lg:w-80 lg:self-center' : detail.productionReference ? 'w-40 shrink-0 sm:w-56 lg:w-64' : 'w-full lg:max-w-md'}>
         {project.image ? (
           <img
             src={project.image.src}
@@ -79,7 +82,7 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
               format="webp"
               quality={90}
               loading="eager"
-              class="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
+              class={isEuroNyt ? 'h-16 w-16 shrink-0 object-contain lg:hidden' : 'h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28'}
             />
           )}
           <div class="min-w-0">
@@ -98,12 +101,19 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
           <p class="mt-2 max-w-2xl text-sm font-semibold text-cyan-400">{detail.commercialLead}</p>
         )}
         {detail.serviceLink && (
-          <a
-            href={detail.serviceLink.href}
-            class="mt-6 inline-block rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-[var(--color-bg)] transition hover:bg-cyan-400"
-          >
-            {detail.serviceLink.label}
-          </a>
+          <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a
+              href={detail.serviceLink.href}
+              class="inline-block rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-[var(--color-bg)] transition hover:bg-cyan-400"
+            >
+              {detail.serviceLink.label}
+            </a>
+            {isEuroNyt && (
+              <a class="py-2 text-sm font-semibold text-cyan-300 hover:underline" href={isEn ? '#headline' : '#otsikko'}>
+                {isEn ? 'See the headline in 11 languages' : 'Katso otsikko 11 kielellä'} ↓
+              </a>
+            )}
+          </div>
         )}
       </div>
     </div>
@@ -115,8 +125,39 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
 
   {project.slug === 'shopify-sale-manager' && <SalePriceExample locale={locale} />}
 
+  {detail.steps && (
+    <section class="mx-auto mt-14 max-w-5xl">
+      <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{detail.steps.heading}</h2>
+      <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-text-dim)]">{detail.whatItIs}</p>
+      <div class:list={['mt-8 grid gap-8 lg:gap-12', isEuroNyt && 'lg:grid-cols-[1.16fr_1fr]']}>
+        <ol class="min-w-0">
+          {detail.steps.items.map((step, index) => (
+            <li class="relative flex gap-4 pb-7 last:pb-0 before:absolute before:inset-y-0 before:left-4 before:w-px before:bg-slate-700 last:before:hidden">
+              <span aria-hidden="true" class="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-cyan-400/40 bg-[var(--color-bg)] text-sm font-semibold text-cyan-300">
+                {index + 1}
+              </span>
+              <div>
+                <h3 class="text-lg leading-8 font-bold">{step.title}</h3>
+                <p class="mt-1 leading-relaxed text-[var(--color-text-dim)]">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        {isEuroNyt && <EuroNytStory locale={locale} />}
+      </div>
+    </section>
+  )}
+
+  {isEuroNyt && <EuroNytRun locale={locale} />}
+
+  {detail.callout?.examples && (
+    <div class="mx-auto mt-12 max-w-5xl">
+      <Callout callout={detail.callout} locale={locale} />
+    </div>
+  )}
+
   <div class="prose-faktum mx-auto mt-12 max-w-3xl">
-    {!detail.productionReference && (
+    {!detail.productionReference && !detail.steps && (
       <ProjectSection title={isEn ? 'What is it?' : 'Mikä se on?'}>
         <div set:html={whatItIsHtml}></div>
       </ProjectSection>
@@ -152,16 +193,6 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
     <ProjectSection title={detail.solutionTitle ?? (isEn ? 'How it works' : 'Miten ratkaisu toimii?')}>
       <div set:html={solutionHtml}></div>
     </ProjectSection>
-
-    {detail.steps && (
-      <ProjectSection title={detail.steps.heading}>
-        <ol class="list-decimal pl-6">
-          {detail.steps.items.map((step) => (
-            <li>{step}</li>
-          ))}
-        </ol>
-      </ProjectSection>
-    )}
 
     {detail.conversation && (
       <ProjectSection title={detail.conversation.heading}>
@@ -330,7 +361,7 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
       </ProjectSection>
     )}
 
-    {detail.callout && (
+    {detail.callout && !detail.callout.examples && (
       <Callout callout={detail.callout} locale={locale} />
     )}
 
