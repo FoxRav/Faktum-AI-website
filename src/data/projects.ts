@@ -1,4 +1,7 @@
 import type { Locale } from '../i18n/config';
+import type { ImageMetadata } from 'astro';
+import sermovoxLogo from '../assets/sermovox-logo.png';
+import euronytLogo from '../assets/euronyt-logo.png';
 import { categoryPath, contactPath } from '../i18n/paths';
 
 export type ProjectStatus = 'pilot' | 'development' | 'research' | 'live';
@@ -27,13 +30,19 @@ export interface ProductionReference {
 export interface ProjectDetail {
   lead: string;
   commercialLead?: string;
+  serviceLink?: { label: string; href: string };
   whatItIs: string;
-  problem: string;
+  problem?: string;
   solution: string;
+  solutionTitle?: string;
+  steps?: { heading: string; items: string[] };
+  conversation?: { heading: string; body: string[] };
   audience: string[];
   technical: string;
-  currentState: string;
-  nextStep: string;
+  technicalTitle?: string;
+  automation?: { heading: string; body: string[] };
+  currentState?: string;
+  nextStep?: string;
   cta?: ProjectCTA;
   callout?: {
     heading: string;
@@ -110,6 +119,8 @@ export interface ProjectLocale {
   title: string;
   description: string;
   status: string;
+  imageAlt?: string;
+  logoAlt?: string;
   detail: ProjectDetail;
 }
 
@@ -118,6 +129,7 @@ export interface Project {
   slug: string;
   status: ProjectStatus;
   image: ProjectImage | null;
+  logo?: ImageMetadata;
   locales: Record<Locale, ProjectLocale>;
 }
 
@@ -125,233 +137,276 @@ export const projects: Project[] = [
   {
     id: 'sermovox',
     slug: 'sermovox',
-    status: 'pilot',
+    status: 'live',
+    logo: sermovoxLogo,
     image: {
       src: '/images/projects/sermovox.webp',
-      alt: 'SermoVox – real-time multilingual speech translation',
+      alt: 'SermoVox Cloud — FaktumAI',
       fit: 'contain',
     },
     locales: {
       fi: {
-        title: 'SermoVox',
-        description: 'Reaaliaikainen monikielinen puheenkäännös.',
-        status: 'Saatavilla / käyttöönottoa valmistellaan',
+        title: 'SermoVox Cloud',
+        description: 'Puheen tekstitys ja käännös tilaisuuksiin. Pian myös kaksisuuntaisiin keskusteluihin ja kielen harjoitteluun puhelimella tai tabletilla.',
+        status: 'Julkaistu pilvipalvelu',
         detail: {
           lead:
-            'SermoVox on reaaliaikainen monikielinen puheenkäännösjärjestelmä tilaisuuksiin. Järjestelmä muuntaa puhujan puheen tekstiksi ja välittää käännökset yleisölle lähes reaaliajassa.',
-          commercialLead: 'SermoVox Local on saatavilla kertamaksullisena paikallisena ohjelmistotuotteena.',
+            'Ymmärrystä yli kielirajojen. SermoVox Cloud muuttaa puheen luettavaksi tekstiksi ja tuo käännöksen sen rinnalle.',
+          serviceLink: {
+            label: 'Tutustu SermoVox Cloudiin',
+            href: 'https://sermovox.fi/',
+          },
           whatItIs:
-            'SermoVox on FaktumAI:n kehittämä paikallisesti toimiva puheentunnistus- ja käännösjärjestelmä. Se on suunniteltu tilanteisiin, joissa sama puhe täytyy välittää yleisölle useilla kielillä mahdollisimman pienellä viiveellä.\n\nNykyinen tuotantosuunta keskittyy suomenkielisen puheen tunnistamiseen ja sen välittämiseen englanniksi, ukrainaksi ja venäjäksi. Järjestelmä muodostaa yhtenäisen ketjun mikrofonista puheentunnistukseen, käännökseen ja yleisölle näytettävään tekstitykseen.',
+            'SermoVox Cloud on FaktumAI:n kehittämä selainpalvelu yhteisiin tilaisuuksiin ja ihmisten kohtaamiseen. Nykyisen esityskäytön rinnalle kehitetään parhaillaan mobiilia keskustelutilaa, joka avaa uusia mahdollisuuksia myös kielen harjoitteluun.',
           pricing: {
-            title: 'Hinta ja lisenssi',
-            price: '599 € + alv',
-            license: 'Pysyvä kertalisenssi',
-            body: 'SermoVox Local ostetaan kertamaksulla. Asiakas saa pysyvän käyttöoikeuden toimitettuun paikalliseen SermoVox-ohjelmistoversioon yhdellä sovitulla työasemalla. Käyttöoikeus ei edellytä jatkuvaa kuukausi- tai vuosimaksua.',
+            title: 'Hinta',
+            price: '4 €/tunti',
+            license: 'Ei kuukausimaksua tai automaattista uusimista',
+            body: 'Vähimmäisosto on 10 € eli 2 tuntia 30 minuuttia organisaation käyttöaikaa. Saldoa kuluu käynnistetyn puhejakson ajan, myös hiljaisuudessa. Kirjautuminen ja valmistelu eivät kuluta saldoa. Lopeta puhejakso tauon ajaksi.',
           },
-          pricingIncludes: {
-            title: 'Mitä hinta sisältää?',
-            bullets: [
-              'SermoVox Local -ohjelmiston pysyvä käyttöoikeus yhdellä sovitulla työasemalla',
-              'ohjelmiston asennus ja ensimmäinen käyttöönotto',
-              'tarvittavien puheentunnistus- ja käännösmallien käyttöönotto',
-              'mikrofonin tai headsetin sekä näytön tai projektoriratkaisun toiminnan testaus',
-              'operaattori- ja yleisönäkymän käyttöönotto',
-              'peruskäyttöopastus',
-              'normaali käyttötuki arkisin sekä muina aikoina erikseen sovittaessa',
-            ],
-            callout: 'Paikan päällä tehtävät käyttöönotot ovat tällä hetkellä saatavissa Etelä-Pohjanmaan alueella.',
-          },
-          problem:
-            'Monikielisissä tilaisuuksissa ammattitulkkaus voi olla kallista tai vaikeasti järjestettävää. Tavallisia kuluttajille tarkoitettuja käännössovelluksia ei puolestaan ole suunniteltu jatkuvan puheen käsittelyyn, operaattorin hallintaan ja suurelle näytölle välitettävään reaaliaikaiseen tekstitykseen.\n\nSermoVoxin tavoitteena on tarjota tähän tarkoitukseen kevyt, hallittava ja mahdollisimman pitkälle paikallisesti toimiva ratkaisu.',
+          solutionTitle: 'Esityskäyttö tilaisuuksissa',
           solution:
-            'Mikrofoni → puheentunnistus → käännös → reaaliaikainen tiedonsiirto → operaattori- ja projektorinäkymä\n\nPuhujan ääni käsitellään paikallisesti. Puhe tunnistetaan, käännetään valituille kielille ja toimitetaan selaimessa toimivaan käyttöliittymään. Operaattori hallitsee järjestelmää omasta näkymästään ja yleisö näkee käännökset erillisessä projektori- tai näytönäkymässä.',
+            'Järjestäjä ohjaa palvelua tietokoneeltaan, ja yleisö seuraa tekstiä yhteiseltä näytöltä tai valkokankaalta. Ääni tuodaan mikrofonista tai tilan äänijärjestelmästä. Valitse käännöskieli ja avaa yleisönäkymä — ohjauspaneeli pysyy omalla näytölläsi. Käyttöön tarvitaan ajantasainen selain ja toimiva internetyhteys.',
+          conversation: {
+            heading: 'Keskustelutila puhelimelle ja tabletille — tulossa pian',
+            body: [
+              'Aseta laite kahden keskustelijan väliin ja puhu omaa kieltäsi. Tulevassa keskustelutilassa näytölle tulee ensin puhe alkuperäisellä kielellä ja sen alle käännös keskustelukumppanille. Kun toinen vastaa omalla kielellään, käännössuunta vaihtuu. Keskustelu voi edetä vuorotellen molempiin suuntiin.',
+              'Toimintoa kehitetään arjen kohtaamisiin, asiakaspalveluun ja matkailuun. Kielen harjoittelussa omia lauseita voi kokeilla ja verrata niiden käännöksiä. Lapsille se tarjoaa leikkisän tavan tutustua sanoihin ja ilmaisuihin yhdessä.',
+            ],
+          },
           audience: [
-            'seurakunnille ja monikielisille yhteisöille',
-            'tapahtumiin ja seminaareihin',
-            'yhdistyksille',
-            'organisaatioille, joissa tarvitaan monikielistä viestintää',
-            'kunnille ja muille julkisille toimijoille, joilla on tarve paikallisesti hallittavalle käännösratkaisulle',
+            'Seurakunnat: saarnat, opetukset ja yhteiset kokoontumiset.',
+            'Oppilaitokset ja kouluttajat: luennot, seminaarit ja koulutuspäivät.',
+            'Yhdistykset ja yhteisöt: kokoukset ja jäsenillat.',
+            'Tapahtumajärjestäjät: esitykset ja yleisötilaisuudet.',
           ],
-          hardware: {
-            body: 'Tietokone, mikrofoni tai headset sekä mahdollinen näyttö- tai projektorilaitteisto eivät sisälly 599 euron ohjelmistohintaan.\n\nSermoVox voidaan asentaa asiakkaan soveltuvaan Windows-tietokoneeseen. FaktumAI voi määritellä tarvittavan laitteistokokoonpanon ja auttaa sopivien laitteiden valinnassa ennen käyttöönottoa.\n\nLaitteistovaatimukset riippuvat käytettävistä kielistä, puheentunnistusmallista ja tavoitellusta suorituskyvystä. Vaatimukset tarkistetaan ennen toimitusta.',
-          },
+          technicalTitle: 'Puheaineiston käsittely',
           technical:
-            'SermoVoxin nykyinen toteutus käyttää GPU-kiihdytettyä puheentunnistusta, paikallisia käännösmalleja, FastAPI-backendiä ja WebSocket-pohjaista reaaliaikaista tiedonsiirtoa. Käyttöliittymä muodostuu erillisestä operaattorinäkymästä ja yleisölle tarkoitetusta projektorinäkymästä.\n\nJärjestelmän suunnittelussa painotetaan paikallista käsittelyä, pientä viivettä, toimintavarmuutta ja sitä, ettei tuotantokäyttö ole jatkuvasti riippuvainen ulkoisesta pilvipalvelusta.',
-          licenseSection: {
-            heading: 'Pysyvä käyttöoikeus',
+            'Ääni ja tunnistettu teksti käsitellään OpenAI:n palvelussa, myös mahdollisesti EU- ja ETA-alueen ulkopuolella. Järjestäjä huolehtii oikeudesta käsitellä aineistoa ja osallistujien informoinnista.\n\nPuhejakson tekstin voi ladata TXT-tiedostona viiden minuutin ajan lopettamisesta. SermoVox ei ylläpidä pysyvää ääni- tai tekstitysarkistoa. Uloskirjautuminen tai kirjautumisen päättyminen poistaa istuntotekstin palvelusta. Tämä ei koske OpenAI:n tietojen säilytystä eikä tili-, maksu- ja käyttötietoja. Ajantasaiset tietosuojatiedot ovat palvelussa.',
+          callout: {
+            heading: 'Asiakaskohtaiset ratkaisut',
             body: [
-              'SermoVox Local toimitetaan pysyvällä kertalisenssillä. Asiakkaan käyttöoikeus toimitettuun ohjelmistoversioon ei vanhene, vaikka asiakas ei ostaisi myöhemmin uusia versioita tai lisäpalveluja.',
-              'Mahdolliset tulevat merkittävät tuoteversiot, uudet maksulliset ominaisuudet, lisäkielet tai erilliset pilvipalvelut voidaan hinnoitella erikseen.',
+              'FaktumAI voi mukauttaa SermoVox-järjestelmän asiakkaan toimintatapoihin ja käyttöympäristöön erillisellä sopimuksella. Ratkaisu voidaan suunnitella esimerkiksi poliisin, kuntien, valtionhallinnon tai yritysten sisäiseen käyttöön.',
+              'Toiminnot, integraatiot sekä tietosuoja- ja tietoturvavaatimukset määritellään yhdessä asiakkaan kanssa. Toteutuksen laajuudesta ja hinnoittelusta sovitaan erikseen.',
             ],
-          },
-          updates: {
-            heading: 'Päivitykset',
-            body: [
-              'SermoVoxiin voidaan toimittaa korjauksia ja yhteensopivuuspäivityksiä tuotteen kehittyessä. Päivitysmallia kehitetään edelleen, mutta pysyvä käyttöoikeus ei ole riippuvainen jatkuvasta tilauksesta.',
-              'Merkittävät tulevat tuoteversiot tai kokonaan uudet palvelut eivät automaattisesti sisälly alkuperäiseen kertalisenssiin.',
-            ],
-          },
-          support: {
-            heading: 'Tuki',
-            body: [
-              'SermoVoxin käyttötukea on saatavilla normaalisti arkipäivisin sekä erikseen sovittaessa.',
-              'Tuki kattaa normaalin ohjelmiston käyttöön liittyvän neuvonnan. Laajemmat paikan päällä tehtävät työt, laitemuutokset tai muut erikseen sovittavat palvelut voidaan hinnoitella tapauskohtaisesti.',
-            ],
-          },
-          currentState:
-            'SermoVox on saatavilla. Ensimmäinen asiakaskäyttöönotto on sovittu, ja järjestelmän asentamista asiakkaan käyttöympäristöön valmistellaan. Nykyinen kehitys keskittyy käyttöönoton viimeistelyyn, puheentunnistuksen viiveeseen, audiopolun toimintavarmuuteen ja tuotantokäyttöön sopivan laitekokoonpanon varmistamiseen.',
-          nextStep:
-                        'Seuraava merkittävä vaihe on järjestelmän asentaminen ensimmäiselle asiakkaalle ja sen testaaminen aidossa tilaisuudessa. Ensimmäisestä käyttöönotosta saatavia kokemuksia hyödynnetään toimitusprosessin, käyttökokemuksen ja tuotteen jatkokehityksen viimeistelyssä.',
-          organisationDeployment: {
-            heading: 'Ratkaisut organisaatioille ja suurempiin käyttöönottoihin',
-            body: 'SermoVox Local -paketti, 599 € + alv, on tarkoitettu yhden sovitun työaseman käyttöönottoon. Organisaatioille, jotka tarvitsevat useita työasemia, useita käyttöpaikkoja tai muuten laajemman kokonaisuuden, toimitus ja hinnoittelu suunnitellaan erikseen käyttötarpeen mukaan.\n\nSermoVox voidaan toteuttaa asiakkaan omassa paikallisessa IT-ympäristössä. Tällaisessa toteutuksessa puheentunnistus ja käännös voidaan käsitellä asiakkaan omalla laitteistolla ilman, että puhedataa tarvitsee lähettää ulkopuoliseen pilvipalveluun. Tämä voi olla tärkeää organisaatioille, joilla on tavallista tiukemmat tietosuoja-, tietoturva- tai datanhallintavaatimukset.',
-            items: [
-              'useita SermoVox-työasemia',
-              'useita käyttöpaikkoja',
-              'keskitetty käyttöönotto',
-              'organisaation oma laitteisto',
-              'asiakaskohtainen laitekokoonpano',
-              'paikallinen tai organisaation hallitsema palvelinympäristö',
-              'asiakaskohtainen tukipalvelu',
-              'asiakaskohtaiset kieli- ja käyttöympäristövaatimukset',
-              'myöhemmin mahdollinen pilvi- tai hybriditoteutus',
-            ],
-            callout: {
-              heading: 'Data asiakkaan hallinnassa',
-              body: 'Paikallisen SermoVox-toteutuksen keskeinen etu on mahdollisuus käsitellä puhe ja käännökset asiakkaan omassa ympäristössä. FaktumAI voi suunnitella toimitusmallin yhdessä asiakkaan kanssa tämän IT- ja tietoturvavaatimusten mukaisesti.',
-            },
             cta: {
-              heading: 'Tarvitsetko useamman laitteen tai organisaatiokohtaisen toteutuksen?',
-              text: 'Laajemmat SermoVox-toimitukset suunnitellaan asiakkaan käyttötarpeen, laitemäärän, kielten ja tietoturvavaatimusten mukaan.',
-              label: 'Pyydä ratkaisu organisaatiollesi',
+              heading: 'Keskustellaan organisaatiosi tarpeista',
+              label: 'Keskustellaan organisaatiosi tarpeista',
               href: contactPath('fi'),
             },
           },
-          cloudOption: {
-            heading: 'SermoVox Cloud — tulevaisuuden vaihtoehto',
-            body: [
-              'Paikallisen SermoVox Local -version rinnalle tutkitaan pilvipohjaista palvelumallia. Tavoitteena on tulevaisuudessa tarjota vaihtoehto myös asiakkaille, jotka haluavat käyttää SermoVoxia selaimessa tai pilvipalveluna ilman oman paikallisen AI-ympäristön ylläpitoa.',
-              'SermoVox Cloud ei ole vielä julkaistu palvelu, eikä sille ole vahvistettua hinnoittelua tai julkaisuaikataulua.',
-            ],
-          },
           cta: {
-            heading: 'Tarvitsetko reaaliaikaista monikielistä käännöstä?',
-            text: 'SermoVox Local on saatavilla kertamaksullisena paikallisena ratkaisuna. Käydään yhdessä läpi käyttötarve, tarvittavat kielet, laitteisto ja sopiva käyttöönottomalli.\n\nSermoVox Local 599 € + alv',
-            label: 'Kysy SermoVox-ratkaisusta',
-            href: contactPath('fi'),
-            contactText: 'marko@Faktum-AI.com',
+            heading: 'Aloita SermoVoxin käyttö',
+            label: 'Luo tili ja osta käyttöaikaa',
+            href: 'https://app.sermovox.fi/register?lang=fi',
           },
         },
       },
       en: {
-        title: 'SermoVox',
-        description: 'Real-time multilingual speech translation system for live events.',
-        status: 'Available / deployment preparation',
+        title: 'SermoVox Cloud',
+        description: 'Speech captions and translation for events. Coming soon: two-way conversations and language practice on phones and tablets.',
+        status: 'Live cloud service',
         detail: {
           lead:
-            'SermoVox is a real-time multilingual speech translation system for live events. It converts a speaker\'s speech into text and delivers translations to the audience with minimal delay.',
-          commercialLead:
-            'SermoVox Local is available as a locally installed software product with a one-time licence fee.',
-          pricing: {
-            title: 'Price and licence',
-            price: '€599 + VAT',
-            license: 'Permanent one-time licence',
-            body: 'SermoVox Local is purchased with a one-time payment. The customer receives a permanent licence to the delivered local SermoVox software version on one agreed workstation. The delivered version does not require an ongoing monthly or annual subscription.',
-          },
-          pricingIncludes: {
-            title: 'What is included?',
-            bullets: [
-              'permanent licence for SermoVox Local on one agreed workstation',
-              'software installation and initial deployment',
-              'deployment of the required speech recognition and translation models',
-              'testing of the microphone or headset and display or projector setup',
-              'deployment of the operator and audience views',
-              'basic user guidance',
-              'standard user support on weekdays and by separate agreement',
-            ],
-            callout: 'On-site deployments are currently available in the South Ostrobothnia region of Finland.',
+            'Understanding across language barriers. SermoVox Cloud turns speech into readable text and displays a translation alongside it.',
+          serviceLink: {
+            label: 'Explore SermoVox Cloud',
+            href: 'https://sermovox.fi/en/',
           },
           whatItIs:
-            'SermoVox is a locally operated speech recognition and translation system developed by FaktumAI. It is designed for situations where the same speech needs to be delivered to an audience in multiple languages with as little delay as possible.\n\nThe current production direction focuses on recognising Finnish speech and delivering translations in English, Ukrainian and Russian. The system creates one continuous pipeline from microphone input to speech recognition, translation and audience-facing subtitles.',
-          problem:
-            'Professional interpretation for multilingual events can be expensive or difficult to arrange. Consumer translation applications, on the other hand, are not designed for continuous speech, operator-controlled workflows and real-time subtitles shown on a large display.\n\nSermoVox is intended to provide a lightweight, manageable and primarily local solution for this use case.',
+            'SermoVox Cloud is a browser-based service developed by FaktumAI for shared events and personal encounters. A mobile conversation mode is being developed alongside the current presentation mode, opening up new opportunities for language practice.',
+          pricing: {
+            title: 'Pricing',
+            price: '€4/hour',
+            license: 'No monthly fee or automatic renewal',
+            body: 'The minimum purchase is €10 for 2 hours 30 minutes of usage time for your organisation. Your balance is used throughout an active speech session, including silence. Signing in and preparation do not use your balance. Stop the session during breaks.',
+          },
+          solutionTitle: 'Presentation mode for events',
           solution:
-            'Microphone → speech recognition → translation → real-time data transfer → operator and audience views\n\nThe speaker\'s audio is processed locally. Speech is recognised, translated into the selected languages and delivered to a browser-based interface. The operator controls the system through a dedicated view, while the audience sees the translations through a separate projector or display view.',
+            'The organiser controls the service from their computer, while the audience follows the text on a shared screen or projector. Audio comes from a microphone or the venue’s sound system. Choose a translation language and open the audience view, keeping the controls on your own screen. You need an up-to-date browser and an internet connection.',
+          conversation: {
+            heading: 'Conversation mode for phones and tablets — coming soon',
+            body: [
+              'Place the device between two people and speak your own language. In the upcoming conversation mode, the screen will first show the speech in its original language, followed by a translation for the other person. When they reply in their language, the translation direction reverses. The conversation can continue in both directions, one turn at a time.',
+              'The feature is being developed for everyday encounters, customer service and travel. For language practice, people can try their own sentences and compare translations. Children can also explore words and expressions together through play.',
+            ],
+          },
           audience: [
-            'churches and multilingual communities',
-            'events and seminars',
-            'associations',
-            'organisations that need multilingual communication',
-            'municipalities and other public-sector organisations that need a locally controlled translation solution',
+            'Churches: sermons, teaching and shared gatherings.',
+            'Educational institutions and trainers: lectures, seminars and training days.',
+            'Associations and communities: meetings and member events.',
+            'Event organisers: presentations and public gatherings.',
           ],
-          hardware: {
-            body: 'The computer, microphone or headset and any required display or projector hardware are not included in the €599 software price.\n\nSermoVox can be installed on a suitable customer-owned Windows computer. FaktumAI can define the required hardware configuration and assist with selecting suitable equipment before deployment.\n\nHardware requirements depend on the languages used, the speech recognition model and the required level of performance. The requirements are reviewed before delivery.',
-          },
+          technicalTitle: 'Handling speech content',
           technical:
-            'The current SermoVox implementation uses GPU-accelerated speech recognition, local translation models, a FastAPI backend and WebSocket-based real-time data transfer. The user interface consists of a dedicated operator view and a separate audience-facing projector view.\n\nThe system is designed around local processing, low latency, operational reliability and reduced dependence on external cloud services during production use.',
-          licenseSection: {
-            heading: 'Permanent licence',
+            'Audio and recognised text are processed by OpenAI, potentially outside the EU and EEA. The organiser is responsible for having the right to process the content and informing participants.\n\nSession text can be downloaded as a TXT file for five minutes after stopping. SermoVox does not maintain a permanent audio or caption archive. Signing out or the end of your authenticated session removes the session text from the service. This does not apply to OpenAI’s data retention or account, payment and usage records. Current privacy information is available in the service.',
+          callout: {
+            heading: 'Solutions tailored to your organisation',
             body: [
-              'SermoVox Local is delivered with a permanent one-time licence. The customer\'s right to use the delivered software version does not expire if the customer chooses not to purchase future versions or additional services.',
-              'Future major product versions, new paid features, additional languages or separate cloud services may be priced separately.',
+              'Under a separate agreement, FaktumAI can adapt SermoVox to the customer’s workflows and operating environment. A solution can be designed for internal use by organisations such as police services, municipalities, government agencies or businesses.',
+              'Features, integrations, privacy and security requirements are defined together with the customer. The scope and pricing of the implementation are agreed separately.',
             ],
-          },
-          updates: {
-            heading: 'Updates',
-            body: [
-              'Corrections and compatibility updates may be provided as the product develops. The update model is still being refined, but the permanent licence does not depend on a recurring subscription.',
-              'Major future product versions or entirely new services are not automatically included in the original one-time licence.',
-            ],
-          },
-          support: {
-            heading: 'Support',
-            body: [
-              'Standard SermoVox user support is normally available on weekdays and at other times by separate agreement.',
-              'Standard support covers guidance related to normal software use. More extensive on-site work, hardware changes or other separately agreed services may be priced separately.',
-            ],
-          },
-          currentState:
-            'SermoVox is available. The first customer deployment has been agreed and preparation is underway for installation in the customer\'s environment. Current development focuses on deployment readiness, speech recognition latency, audio-path reliability and verification of a production-ready hardware configuration.',
-          nextStep:
-            'The next major step is to install SermoVox in the first customer\'s environment and test it in a real event. Experience from the deployment will be used to refine the delivery process, user experience and further product development.',
-          organisationDeployment: {
-            heading: 'Solutions for organisations and larger deployments',
-            body: 'The €599 + VAT SermoVox Local package is intended for deployment on one agreed workstation. For organisations requiring multiple workstations, multiple locations or a broader implementation, the scope and pricing are planned separately according to the customer\'s requirements.\n\nSermoVox can be deployed in the customer\'s own local IT environment. In such a deployment, speech recognition and translation can be processed on customer-controlled hardware without sending speech data to an external cloud service. This can be important for organisations with stricter requirements concerning privacy, security or control of data.',
-            items: [
-              'multiple SermoVox workstations',
-              'multiple deployment locations',
-              'centrally coordinated deployment',
-              'customer-owned hardware',
-              'customer-specific hardware configuration',
-              'local or customer-controlled server environment',
-              'customer-specific support arrangements',
-              'customer-specific language and operating-environment requirements',
-              'potential future cloud or hybrid deployment',
-            ],
-            callout: {
-              heading: 'Data under customer control',
-              body: 'A key advantage of a local SermoVox deployment is the ability to process speech and translations within the customer\'s own environment. FaktumAI can design the deployment model together with the customer according to its IT and information-security requirements.',
-            },
             cta: {
-              heading: 'Need multiple devices or an organisation-specific deployment?',
-              text: 'Larger SermoVox deployments are planned according to the customer\'s use case, number of devices, languages and security requirements.',
-              label: 'Discuss an organisation deployment',
+              heading: 'Discuss your organisation’s needs',
+              label: 'Discuss your organisation’s needs',
               href: contactPath('en'),
             },
           },
-          cloudOption: {
-            heading: 'SermoVox Cloud — future option',
-            body: [
-              'Alongside the locally installed SermoVox Local product, FaktumAI is investigating a cloud-based service model. The long-term goal is to provide an alternative for customers that want to use SermoVox as a browser-based or cloud service without maintaining their own local AI environment.',
-              'SermoVox Cloud has not been released and currently has no confirmed pricing or launch schedule.',
+          cta: {
+            heading: 'Start using SermoVox',
+            label: 'Create an account and buy usage time',
+            href: 'https://app.sermovox.fi/register?lang=en',
+          },
+        },
+      },
+    },
+  },
+  {
+    id: 'euronyt',
+    slug: 'euronyt',
+    status: 'live',
+    logo: euronytLogo,
+    image: {
+      src: '/images/projects/euronyt.webp',
+      alt: 'EuroNyt',
+      fit: 'contain',
+    },
+    locales: {
+      fi: {
+        title: 'EuroNyt',
+        description: 'Euroopan tärkeimmät uutiset joka aamu ja vertailu siitä, miten eri maiden mediat niistä kertovat. Maksutta 11 kielellä.',
+        status: 'Julkaistu uutispalvelu',
+        imageAlt: 'EuroNyt – eurooppalainen uutispalvelu 11 kielellä',
+        logoAlt: 'EuroNyt-logo',
+        detail: {
+          lead:
+            'Eurooppa, monta näkökulmaa. EuroNyt kertoo joka aamu, mistä Euroopassa uutisoidaan, ja näyttää, miten eri maiden mediat kertovat samasta tapahtumasta.',
+          serviceLink: {
+            label: 'Tutustu EuroNytiin',
+            href: 'https://euronyt.eu/',
+          },
+          whatItIs:
+            'EuroNyt on FaktumAI:n kehittämä eurooppalainen uutispalvelu. Se seuraa yli 50 mediaa 15 maassa, poimii päivän puhutuimmat aiheet ja kertoo, miten niistä eri maissa uutisoidaan.\n\nUusi numero ilmestyy joka aamu 11 kielellä: suomeksi, englanniksi, saksaksi, ranskaksi, espanjaksi, italiaksi, puolaksi, hollanniksi, ruotsiksi, portugaliksi ja venäjäksi.',
+          pricing: {
+            title: 'Hinta',
+            price: 'Maksuton',
+            license: 'Ei tiliä eikä maksumuuria',
+            body: 'Uusin numero ja koko arkisto ovat vapaasti luettavissa. Numeron voi tilata myös sähköpostiin joka aamuksi.',
+          },
+          solutionTitle: 'Sama tapahtuma, eri sanat',
+          solution:
+            'Samasta tapahtumasta kerrotaan eri maissa eri tavoin. EuroNyt kokoaa erot yhteen juttuun: mitä tapahtui, mitä eri maiden mediat painottivat ja millä sanoilla ne siitä kertoivat.\n\nJouluaattona 2026 pääjuttu kertoi Ukrainan tulitauosta. Venäläinen Vedomosti kirjoitti ”erikoisoperaation alueesta”, saksalainen Der Spiegel Venäjän ja Ukrainan sodasta ja puolalainen TVN24 Venäjän sodasta Ukrainaa vastaan. EuroNyt näyttää eron mutta ei anna medioille poliittisia leimoja.',
+          steps: {
+            heading: 'Näin numero syntyy',
+            items: [
+              'Järjestelmä kerää medioiden julkisista uutissyötteistä otsikot, ingressit, ajat ja linkit.',
+              'Samaa tapahtumaa koskevat uutiset yhdistetään kielestä riippumatta. Numeroon valitaan enintään seitsemän aihetta, joista on uutisoitu eniten ja useimmissa maissa.',
+              'Tekoäly kirjoittaa jokaisesta aiheesta jutun lähteiden pohjalta.',
+              'Ohjelma tarkistaa, että jokaisella kappaleella on lähde ja että vertaillut sanavalinnat löytyvät lähteistä. Puutteelliset kohdat poistetaan.',
+              'Jutut käännetään kymmenelle kielelle, kuvitetaan ja julkaistaan.',
             ],
           },
+          audience: [
+            'Uutisten seuraajat: Euroopan tapahtumat muustakin kuin oman maan näkökulmasta.',
+            'Toimittajat ja viestijät: aamun katsaus siihen, mistä muissa maissa puhutaan.',
+            'Opettajat ja opiskelijat: aineistoa medialukutaitoon ja kieltenopetukseen.',
+            'Monikieliset ja ulkomailla asuvat lukijat: sama numero omalla kielellä.',
+          ],
+          technicalTitle: 'Lähteet ja tekoäly',
+          technical:
+            'Jokaisen kappaleen alla on linkit alkuperäisiin juttuihin, joten lukija voi tarkistaa, mihin teksti perustuu. EuroNyt ei kopioi medioiden tekstejä tai kuvia eikä ohita maksumuureja.\n\nTekstit kirjoitetaan tekoälyn avulla, ja se kerrotaan jokaisessa numerossa. Juttujen sarjakuvat on merkitty tekoälyllä piirretyksi satiiriksi. Virheet korjataan näkyvästi.',
+          automation: {
+            heading: 'Automaattinen julkaisuketju',
+            body: [
+              'Koko ketju toimii automaattisesti uutissyötteiden keruusta julkaisuun, ja valmis numero syntyy noin 20 minuutissa. Sama ajo lähettää uutiskirjeen ja jakaa pääjutun sosiaalisessa mediassa.',
+              'EuroNyt näyttää käytännössä, millaista automaatiota FaktumAI rakentaa: paljon lähteitä, monta kieltä ja lopputulos, jonka voi tarkistaa.',
+            ],
+          },
+          callout: {
+            heading: 'Asiakaskohtaiset ratkaisut',
+            body: [
+              'Samaa tekniikkaa voi soveltaa organisaation omaan mediaseurantaan: valitut lähteet, aiheet ja kielet sekä säännöllinen katsaus, jossa jokainen tieto johtaa lähteeseen.',
+              'Lähteistä, toiminnoista ja hinnasta sovitaan erikseen.',
+            ],
+            cta: {
+              heading: 'Keskustellaan organisaatiosi tarpeista',
+              label: 'Keskustellaan organisaatiosi tarpeista',
+              href: contactPath('fi'),
+            },
+          },
           cta: {
-            heading: 'Need real-time multilingual translation?',
-            text: 'SermoVox Local is available as a locally installed solution with a one-time licence fee. We can review the use case, required languages, hardware and suitable deployment model together.\n\nSermoVox Local €599 + VAT',
-            label: 'Ask about SermoVox',
-            href: contactPath('en'),
-            contactText: 'marko@Faktum-AI.com',
+            heading: 'Lue tämän päivän numero',
+            label: 'Avaa EuroNyt',
+            href: 'https://euronyt.eu/',
+          },
+        },
+      },
+      en: {
+        title: 'EuroNyt',
+        description: 'Europe’s top stories every morning, and how media in different countries report them. Free, in 11 languages.',
+        status: 'Live news service',
+        imageAlt: 'EuroNyt – European news service in 11 languages',
+        logoAlt: 'EuroNyt logo',
+        detail: {
+          lead:
+            'Europe, many perspectives. Every morning EuroNyt reports what Europe’s media are covering and shows how outlets in different countries tell the same story.',
+          serviceLink: {
+            label: 'Explore EuroNyt',
+            href: 'https://euronyt.eu/en/',
+          },
+          whatItIs:
+            'EuroNyt is a European news service developed by FaktumAI. It follows more than 50 outlets in 15 countries, picks the day’s most covered topics and reports how the media in different countries cover them.\n\nA new edition appears every morning in 11 languages: Finnish, English, German, French, Spanish, Italian, Polish, Dutch, Swedish, Portuguese and Russian.',
+          pricing: {
+            title: 'Pricing',
+            price: 'Free',
+            license: 'No account, no paywall',
+            body: 'The latest edition and the full archive are open to everyone. The edition can also be delivered by email every morning.',
+          },
+          solutionTitle: 'Same event, different words',
+          solution:
+            'The same event is reported differently from country to country. EuroNyt brings the differences into one story: what happened, what the media in different countries emphasised and which words they used.\n\nOn Christmas Eve 2026 the lead story covered the ceasefire in Ukraine. Russia’s Vedomosti wrote of the “special operation zone”, Germany’s Der Spiegel of the Russia–Ukraine war and Poland’s TVN24 of Russia’s war against Ukraine. EuroNyt shows the difference but does not give outlets political labels.',
+          steps: {
+            heading: 'How an edition is made',
+            items: [
+              'The system collects headlines, standfirsts, times and links from the outlets’ public news feeds.',
+              'Reports of the same event are matched across languages. Up to seven topics are selected: those covered most, and in the most countries.',
+              'AI writes a story on each topic, based on the sources.',
+              'Software checks that every paragraph has a source and that the compared word choices are found in the sources. Anything that falls short is removed.',
+              'The stories are translated into ten languages, illustrated and published.',
+            ],
+          },
+          audience: [
+            'News readers: events in Europe from more than one country’s point of view.',
+            'Journalists and communicators: a morning overview of what other countries are talking about.',
+            'Teachers and students: material for media literacy and language teaching.',
+            'Multilingual readers and people living abroad: the same edition in their own language.',
+          ],
+          technicalTitle: 'Sources and AI',
+          technical:
+            'Under every paragraph are links to the original articles, so readers can check what the text is based on. EuroNyt does not copy the outlets’ texts or images and does not bypass paywalls.\n\nThe texts are written with the help of AI, and every edition says so. The comic strips are labelled as satire drawn by AI. Errors are corrected openly.',
+          automation: {
+            heading: 'Automated publishing',
+            body: [
+              'The whole process runs automatically, from collecting the news feeds to publishing, and an edition is ready in about 20 minutes. The same run sends the newsletter and shares the lead story on social media.',
+              'EuroNyt shows in practice the kind of automation FaktumAI builds: many sources, many languages and a result that can be checked.',
+            ],
+          },
+          callout: {
+            heading: 'Solutions tailored to your organisation',
+            body: [
+              'The same technology can be applied to an organisation’s own media monitoring: selected sources, topics and languages, and a regular overview in which every item leads to its source.',
+              'Sources, features and pricing are agreed separately.',
+            ],
+            cta: {
+              heading: 'Discuss your organisation’s needs',
+              label: 'Discuss your organisation’s needs',
+              href: contactPath('en'),
+            },
+          },
+          cta: {
+            heading: 'Read today’s edition',
+            label: 'Open EuroNyt',
+            href: 'https://euronyt.eu/en/',
           },
         },
       },

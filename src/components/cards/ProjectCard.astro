@@ -17,12 +17,12 @@ const image = project.image;
 <article
   class="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] transition-colors hover:border-cyan-500/30 hover:bg-[var(--color-bg-soft)]"
 >
-  <a href={url} class="block" data-project={project.slug}>
+  <a href={url} class="flex flex-1 flex-col" data-project={project.slug}>
     <figure class="relative aspect-square w-full overflow-hidden sm:aspect-[4/3]">
       {image ? (
         <img
           src={image.src}
-          alt={image.alt}
+          alt={p.imageAlt ?? image.alt}
           class:list={[
             'h-full w-full object-center transition group-hover:scale-[1.02]',
             image.fit === 'cover' ? 'object-cover' : 'object-contain',
@@ -47,7 +47,7 @@ const image = project.image;
       <h3 class="font-sans text-lg font-bold tracking-tight text-[var(--color-text)] group-hover:text-cyan-300">
         {p.title}
       </h3>
-      <p class="mt-2 flex-1 text-sm text-[var(--color-text-dim)] line-clamp-3">
+      <p class="mt-2 flex-1 text-sm text-[var(--color-text-dim)]">
         {p.description}
       </p>
       <span class="mt-3 text-xs font-semibold uppercase tracking-wider text-cyan-400/80">

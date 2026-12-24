@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { Locale } from '../../i18n/config';
 import type { Project, ProjectDetail } from '../../data/projects';
 import { projectLocale } from '../../data/projects';
@@ -26,11 +27,11 @@ function toHtml(value: string): string {
 }
 
 const whatItIsHtml = toHtml(detail.whatItIs);
-const problemHtml = toHtml(detail.problem);
+const problemHtml = detail.problem ? toHtml(detail.problem) : '';
 const solutionHtml = toHtml(detail.solution);
 const technicalHtml = toHtml(detail.technical);
-const currentStateHtml = toHtml(detail.currentState);
-const nextStepHtml = toHtml(detail.nextStep);
+const currentStateHtml = detail.currentState ? toHtml(detail.currentState) : '';
+const nextStepHtml = detail.nextStep ? toHtml(detail.nextStep) : '';
 const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
   const orgBodyHtml = detail.organisationDeployment
     ? toHtml(detail.organisationDeployment.body)
@@ -50,7 +51,7 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
         {project.image ? (
           <img
             src={project.image.src}
-            alt={project.image.alt}
+            alt={p.imageAlt ?? project.image.alt}
             class="w-full rounded-xl border border-[var(--color-border)] object-contain"
             loading="eager"
             width="560"
@@ -67,15 +68,39 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
       </div>
 
       <div class="flex-1">
-        <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-400">
-          {p.status}
-        </span>
-        <h1 class="mt-3 font-sans text-3xl font-bold tracking-tight text-[var(--color-text)] sm:text-4xl">
-          {p.title}
-        </h1>
+        <div class="flex items-center gap-4">
+          {project.logo && (
+            <Image
+              src={project.logo}
+              alt={p.logoAlt ?? (isEn ? `${p.title} logo` : `${p.title} -logo`)}
+              width={224}
+              height={224}
+              format="webp"
+              quality={90}
+              loading="eager"
+              class="h-24 w-24 shrink-0 object-contain sm:h-28 sm:w-28"
+            />
+          )}
+          <div class="min-w-0">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-400">
+              {p.status}
+            </span>
+            <h1 class="mt-3 font-sans text-3xl font-bold tracking-tight text-[var(--color-text)] sm:text-4xl">
+              {p.title}
+            </h1>
+          </div>
+        </div>
         <p class="mt-4 max-w-2xl text-lg text-[var(--color-text-dim)]">{detail.lead}</p>
         {detail.commercialLead && (
           <p class="mt-2 max-w-2xl text-sm font-semibold text-cyan-400">{detail.commercialLead}</p>
+        )}
+        {detail.serviceLink && (
+          <a
+            href={detail.serviceLink.href}
+            class="mt-6 inline-block rounded-lg bg-cyan-500 px-5 py-2.5 text-sm font-semibold text-[var(--color-bg)] transition hover:bg-cyan-400"
+          >
+            {detail.serviceLink.label}
+          </a>
         )}
       </div>
     </div>
@@ -107,13 +132,33 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
       </ProjectSection>
     )}
 
-    <ProjectSection title={isEn ? 'What problem does it solve?' : 'Mitä ongelmaa ratkaistaan?'}>
-      <div set:html={problemHtml}></div>
-    </ProjectSection>
+    {detail.problem && (
+      <ProjectSection title={isEn ? 'What problem does it solve?' : 'Mitä ongelmaa ratkaistaan?'}>
+        <div set:html={problemHtml}></div>
+      </ProjectSection>
+    )}
 
-    <ProjectSection title={isEn ? 'How it works' : 'Miten ratkaisu toimii?'}>
+    <ProjectSection title={detail.solutionTitle ?? (isEn ? 'How it works' : 'Miten ratkaisu toimii?')}>
       <div set:html={solutionHtml}></div>
     </ProjectSection>
+
+    {detail.steps && (
+      <ProjectSection title={detail.steps.heading}>
+        <ol class="list-decimal pl-6">
+          {detail.steps.items.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </ProjectSection>
+    )}
+
+    {detail.conversation && (
+      <ProjectSection title={detail.conversation.heading}>
+        {detail.conversation.body.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </ProjectSection>
+    )}
 
     {detail.privacy && (
       <ProjectSection title={detail.privacy.heading}>
@@ -144,7 +189,7 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
     )}
 
     <ProjectSection title={isEn ? 'Who is it for?' : 'Kenelle?'}>
-      <ul>
+      <ul class="list-disc pl-6">
         {detail.audience.map((item) => (
           <li>{item}</li>
         ))}
@@ -157,9 +202,17 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
       </ProjectSection>
     )}
 
-    <ProjectSection title={isEn ? 'Technical implementation' : 'Tekninen toteutus'}>
+    <ProjectSection title={detail.technicalTitle ?? (isEn ? 'Technical implementation' : 'Tekninen toteutus')}>
       <div set:html={technicalHtml}></div>
     </ProjectSection>
+
+    {detail.automation && (
+      <ProjectSection title={detail.automation.heading}>
+        {detail.automation.body.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </ProjectSection>
+    )}
 
     {detail.licenseSection && (
       <ProjectSection title={detail.licenseSection.heading}>
@@ -192,13 +245,17 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
       />
     )}
 
-    <ProjectSection title={isEn ? 'Current status' : 'Nykytila'}>
-      <div set:html={currentStateHtml}></div>
-    </ProjectSection>
+    {detail.currentState && (
+      <ProjectSection title={isEn ? 'Current status' : 'Nykytila'}>
+        <div set:html={currentStateHtml}></div>
+      </ProjectSection>
+    )}
 
-    <ProjectSection title={isEn ? 'Next step' : 'Seuraava vaihe'}>
-      <div set:html={nextStepHtml}></div>
-    </ProjectSection>
+    {detail.nextStep && (
+      <ProjectSection title={isEn ? 'Next step' : 'Seuraava vaihe'}>
+        <div set:html={nextStepHtml}></div>
+      </ProjectSection>
+    )}
 
     {detail.organisationDeployment && (
       <>
