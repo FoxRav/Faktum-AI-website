@@ -14,16 +14,16 @@ function isNavActive(href: string): boolean {
 ---
 
 <header class="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-bg)]/85 backdrop-blur-md">
-  <div class="container-site flex h-16 items-center gap-2 sm:gap-3">
+  <div class="container-site flex h-16 max-w-[76rem] items-center justify-between gap-2 sm:gap-3">
     <a
       href={locale === 'fi' ? '/' : '/en/'}
-      class="flex shrink-0 items-center font-semibold tracking-tight text-[var(--color-text)]"
+      class="flex shrink-0 items-center text-xl font-bold tracking-tight text-[var(--color-text)]"
     >
       <span class="flex items-baseline"><span class="text-cyan-400">Faktum</span><span class="text-[var(--color-text-dim)]">AI</span></span>
     </a>
 
     <nav
-      class="hidden min-w-0 flex-1 items-center gap-0.5 overflow-x-auto md:flex [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      class="hidden min-w-0 items-center gap-0.5 md:ml-auto md:flex lg:gap-2"
       aria-label={t(locale, 'navAriaLabel')}
     >
       {nav.map((item) => {

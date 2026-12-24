@@ -1,6 +1,7 @@
 import type { ArticleEntry } from './content';
 import { getArticleUrl } from './content';
 import { getTagUrl } from './tags';
+import { t } from '../i18n/ui';
 import { schemaLanguage } from './formatDate';
 
 const DEFAULT_SITE = 'https://www.faktum-ai.com';
@@ -40,10 +41,7 @@ export function organizationJsonLd(locale: 'fi' | 'en' = 'fi', site = DEFAULT_SI
     name: 'FaktumAI',
     url: site,
     logo: `${site}/favicon.svg`,
-    description:
-      locale === 'en'
-        ? 'FaktumAI is a software house building its own products with AI agents and defined processes.'
-        : 'FaktumAI on ohjelmistotalo, joka rakentaa omia ohjelmistotuotteitaan AI-agenttien ja määriteltyjen prosessien avulla.',
+    description: t(locale, 'homeMetaDescription'),
     email: 'marko@faktum-ai.com',
   };
 }
@@ -54,10 +52,7 @@ export function websiteJsonLd(locale: 'fi' | 'en' = 'fi', site = DEFAULT_SITE) {
     '@type': 'WebSite',
     name: 'FaktumAI',
     url: site,
-    description:
-      locale === 'en'
-        ? 'Software products, automation and AI-assisted software development.'
-        : 'Ohjelmistotuotteita, automaatiota ja AI-avusteista ohjelmistokehitystä.',
+    description: t(locale, 'homeMetaDescription'),
     inLanguage: locale === 'en' ? 'en' : 'fi-FI',
     publisher: { '@type': 'Organization', name: 'FaktumAI', url: site },
   };

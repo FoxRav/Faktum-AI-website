@@ -1,13 +1,8 @@
 import type { Locale } from './config';
-import { categoryPath } from './paths';
+import { categoryPath, contactPath, homePath } from './paths';
 
 export const ui = {
   fi: {
-    siteTagline: 'Ohjelmistotuotteita, automaatiota ja AI-avusteista ohjelmistokehitystä.',
-    heroTitle: 'Ohjelmistotuotteita ja AI-avusteista kehitystä',
-    heroTitleAccent: 'kehitystä',
-    heroLead:
-      'FaktumAI on ohjelmistotalo, joka rakentaa omia ohjelmistotuotteitaan ja kaupallistettuja ratkaisujaan erittäin kevyen, AI-avusteisen tuotantomallin avulla. Taustamme ulottuu kone- ja tuotantotekniikkaan, teolliseen suunnitteluun sekä rakennus- ja saneeraushankkeiden projektinhallintaan.',
     navHome: 'Etusivu',
     navNews: 'Uutiset',
     navAnalysis: 'Analyysit',
@@ -20,12 +15,9 @@ export const ui = {
     latestFeed: 'Uusimmat julkaisut',
     featuredBadge: 'Päänosto',
     readArticle: 'Lue artikkeli',
-    whyTitle: 'Miksi FaktumAI?',
-    whyBody:
-      'FaktumAI on uuden ajan ohjelmistotalo, joka rakentaa omia ohjelmistotuotteitaan erittäin kevyellä kustannusrakenteella. AI-agentit tekevät suuren osan toteutus- ja analyysityöstä. Kehitystä ohjataan määritellyillä arkkitehtuuri-, testaus-, katselmointi-, dokumentointi- ja versionhallintaprosesseilla. Ihminen vastaa suunnasta, päätöksistä ja hyväksynnästä.',
-    footerTagline: 'Ohjelmistotuotteita, automaatiota ja AI-avusteista ohjelmistokehitystä.',
+    footerTagline: 'Ohjelmistoja ja automaatiota tilaustyönä projektinjohdosta käyttöönottoon.',
     footerContent: 'Sisältö',
-    footerServices: 'Palvelut',
+    footerServices: 'Syötteet ja indeksit',
     footerRss: 'RSS-syöte',
     footerLlm: 'LLM-indeksi',
     relatedTitle: 'Liittyvät artikkelit samasta aiheesta',
@@ -43,50 +35,48 @@ export const ui = {
     switchToEn: 'Switch to English',
     langFi: 'Suomi',
     langEn: 'English',
-    homeMetaTitle: 'FaktumAI | Ohjelmistotuotteet, automaatio ja AI-avusteinen kehitys',
+    homeMetaTitle: 'FaktumAI | Ohjelmistoja ja automaatiota tilaustyönä',
     homeMetaDescription:
-      'FaktumAI suunnittelee ja toteuttaa ohjelmistotuotteita, automaatioratkaisuja ja digitaalisia ratkaisuja AI-avusteisesti.',
+      'FaktumAI on pieni ohjelmistotalo. Teemme ohjelmistoja ja automaatiota tilaustyönä. Hoidamme projektinjohdon, suunnittelun, koodauksen ja käyttöönoton.',
     aboutTitle: 'Mikä FaktumAI on?',
     aboutMetaDescription:
-      'FaktumAI on ohjelmistotuotteita ja automaatioratkaisuja kehittävä ohjelmistotalo. Kehitämme omia ohjelmistotuotteita, automaatioratkaisuja ja kaupallistamiseen tähtääviä digitaalisia palveluja.',
+      'FaktumAI toteuttaa ohjelmistoja tilaustyönä ja kehittää omia tuotteita. Osaamisemme yhdistää ohjelmistokehityksen, insinöörityön ja projektinjohdon.',
     listingAnalysis: 'Syvällisiä analyyseja AI-markkinoista, infrastruktuurista ja liiketoimintamalleista.',
     listingNews: 'FaktumAI:n uutiset, analyysit, haastattelut ja työkaluarviot – uusimmat ensin.',
-    landingEyebrow: 'FAKTUMAI',
-    landingHeading: 'Ohjelmistotuotteita, automaatiota ja AI-avusteista kehitystä',
-    landingLead:
-      'FaktumAI suunnittelee ja toteuttaa ohjelmistotuotteita, automaatioratkaisuja ja asiakaskohtaisia digitaalisia ratkaisuja.',
+    landingEyebrow: 'FaktumAI · Pieni ohjelmistotalo',
+    landingHeading: 'Ohjelmistoja',
+    landingAccent: 'tilaustyönä',
+    landingLead: 'Rakennamme verkkopalveluja, sovelluksia ja automaatioita yrityksille ja organisaatioille.',
     landingSupporting:
-      'Taustamme yhdistää ohjelmistokehityksen, insinööriosaamisen ja teknisen projektinhallinnan.',
-    ctaProjects: 'Katso projektit',
-    ctaAbout: 'Tietoa FaktumAI:sta',
-    operatingEyebrow: 'MITEN RAKENNAMME',
-    operatingHeading: 'Kevyt kehitysmalli, hallittu toteutus',
-    operatingIntro:
-      'AI nopeuttaa toteutusta. Arkkitehtuuri, vaatimukset, testaus ja hyväksyntä pidetään hallittuina.',
-    operatingCardProblemHeading: 'Ongelma ensin',
-    operatingCardProblemBody:
-      'Määritämme käyttötarpeen ja vaatimukset ennen teknologiapäätöksiä.',
-    operatingCardAiHeading: 'AI-avusteinen toteutus',
-    operatingCardAiBody:
-      'AI-malleja ja agentteja käytetään suunnittelun, ohjelmistokehityksen, testauksen ja dokumentoinnin apuna.',
-    operatingCardTestHeading: 'Testaa, mittaa, paranna',
-    operatingCardTestBody:
-      'Ensimmäinen toimiva versio tehdään aikaisin ja sitä kehitetään testitulosten ja käytön perusteella.',
-    mvpEyebrow: 'MVP-KEHITYS',
-    mvpHeading: 'Ideasta toimivaksi MVP:ksi',
-    mvpBody1:
-      'Ohjelmistoidean, sisäisen työkalun tai digitalisoitavan prosessin pohjalta voidaan nopeasti rajata ensimmäinen toimiva versio.',
-    mvpBody2:
-      'Laajuus, aikataulu ja teknologia määritellään käyttötarpeen mukaan. Tavoite on toimiva MVP ilman raskasta kehitysorganisaatiota.',
-    mvpCta: 'Kerro projektistasi',
-    projectsLabel: 'PROJEKTIT',
+      'Voit tilata yhden integraation tai koko toteutuksen. Vastaamme projektinjohdosta, koodauksesta, testauksesta ja käyttöönotosta.',
+    ctaProjects: 'Katso toteutuksia',
+    ctaContact: 'Kerro projektistasi',
+    navServices: 'Palvelut',
+    navContact: 'Ota yhteyttä',
+    servicePlanning: 'Projektinjohto ja suunnittelu',
+    servicePlanningBody:
+      'Rajaamme työn, valitsemme tekniikan ja suunnittelemme aikataulun. Voimme myös ohjata jo käynnissä olevaa hanketta.',
+    serviceDevelopment: 'Ohjelmistokehitys',
+    serviceDevelopmentBody:
+      'Toteutamme sisäisiä työkaluja, verkkopalveluja ja mobiilisovelluksia. Voimme rakentaa ensimmäisen version tai jatkaa nykyisen ohjelmiston kehitystä.',
+    serviceAutomation: 'Integraatiot ja automaatio',
+    serviceAutomationBody:
+      'Yhdistämme järjestelmät rajapinnoilla. Voimme esimerkiksi siirtää tilaukset verkkokaupasta varastoon ilman käsin kopiointia.',
+    projectStart: 'Näin pääsemme alkuun',
+    projectQuestion: 'Mitä haluaisit saada aikaan?',
+    projectBrief:
+      'Kerro, kuka ohjelmistoa käyttää ja mikä työssä pitäisi muuttua. Lyhyt viesti riittää. Sovimme yhdessä, mitä ensimmäiseen versioon kuuluu ja miten sen toimivuus testataan.',
+    projectsLabel: 'Projektit',
     projectsTitle: 'Tuotteet ja toteutukset',
-    projectsLead:
-      'FaktumAI:n tuotteet ja toteutukset näyttävät käytännössä, mitä rakennamme: paikallista AI:ta, mobiilisovelluksia, verkkokauppa-automaatiota sekä data- ja hakujärjestelmiä.',
+    projectsLead: 'Kehitämme tilaustöiden rinnalla omia tuotteita. Tutustu siihen, miten ne toimivat ja missä vaiheessa kehitys on.',
+    featuredTitle: 'Käytössä olevia ohjelmistoja',
+    featuredLead: 'Kehitämme tilaustöiden rinnalla omia tuotteita. Näissä kolmessa sovelluksessa automatisoimme puheen tekstitystä, uutisten julkaisua ja verkkokaupan hinnoittelua.',
+    rssTitle: 'FaktumAI tekee ohjelmistoja tilaustyönä',
+    rssIntro: 'Tilaa projektinjohto, yksittäinen työvaihe tai koko ohjelmiston toteutus. Kerro tarpeestasi Marko Virralle osoitteeseen marko@faktum-ai.com.',
     latestNewsTitle: 'Uusimmat uutiset',
     allNews: 'Kaikki uutiset →',
     aboutLead:
-      'FaktumAI on ohjelmistotuotteita ja automaatioratkaisuja kehittävä ohjelmistotalo. Kehitämme omia ohjelmistotuotteita, automaatioratkaisuja ja kaupallistamiseen tähtääviä digitaalisia palveluja AI-avusteisella, kevyellä tuotantomallilla.',
+      'FaktumAI on pieni ohjelmistotalo. Teemme ohjelmistoja ja automaatiota tilaustyönä sekä kehitämme omia tuotteita. Meiltä voit tilata koko projektin tai apua yksittäiseen työvaiheeseen.',
     listingInterviews: 'Haastattelutiivistelmiä suomalaisesta ja kansainvälisestä AI-kentästä.',
     listingTools: 'AI-työkalujen arvioita ja käytännön näkökulmia rakentajille.',
     footerLegal: 'Lakiasiat',
@@ -108,11 +98,6 @@ export const ui = {
     barChartFallback: 'Pylväskaavio',
   },
   en: {
-    siteTagline: 'Software products, automation and AI-assisted software development.',
-    heroTitle: 'Software products and AI-assisted development',
-    heroTitleAccent: 'development',
-    heroLead:
-      'FaktumAI is a software house that builds its own software products and commercially oriented solutions with a very lean, AI-assisted operating model. Our background spans mechanical and production engineering, industrial design, and construction and renovation project management.',
     navHome: 'Home',
     navNews: 'News',
     navAnalysis: 'Analysis',
@@ -125,12 +110,9 @@ export const ui = {
     latestFeed: 'Latest publications',
     featuredBadge: 'Featured',
     readArticle: 'Read article',
-    whyTitle: 'Why FaktumAI?',
-    whyBody:
-      'FaktumAI is a modern software house that builds its own software products with a very lean cost structure. AI agents carry out most of the implementation and analysis work. Development is guided by defined architecture, testing, review, documentation, and version-control processes. The human is responsible for direction, decisions, and approval.',
-    footerTagline: 'Software products, automation and AI-assisted software development.',
+    footerTagline: 'Custom software and automation, from project management to deployment.',
     footerContent: 'Content',
-    footerServices: 'Services',
+    footerServices: 'Feeds and indexes',
     footerRss: 'RSS feed',
     footerLlm: 'LLM index',
     relatedTitle: 'Related articles on the same topic',
@@ -147,52 +129,50 @@ export const ui = {
     switchToEn: 'Switch to English',
     langFi: 'Suomi',
     langEn: 'English',
-    homeMetaTitle: 'FaktumAI | Software products, automation and AI-assisted development',
+    homeMetaTitle: 'FaktumAI | Custom software development and automation',
     homeMetaDescription:
-      'FaktumAI designs and builds software products, automation solutions and custom digital systems with AI-assisted development.',
+      'FaktumAI is a small software company. We build custom software and automate workflows, from project planning and management to coding and deployment.',
     aboutTitle: 'What is FaktumAI?',
     aboutMetaDescription:
-      'FaktumAI is a software house that builds its own software products and commercially oriented solutions with a very lean, AI-assisted operating model.',
-     listingAnalysis: 'In-depth analysis of AI markets, infrastructure, and business models.',
+      'FaktumAI builds custom software for clients and develops its own products. Our experience spans software development, engineering and project management.',
+    listingAnalysis: 'In-depth analysis of AI markets, infrastructure, and business models.',
     listingNews: 'FaktumAI news, analysis, interviews, and tool reviews — newest first.',
     listingInterviews: 'Interview summaries from the Finnish and global AI field.',
     listingTools: 'AI tool reviews and practical perspectives for builders.',
-    landingEyebrow: 'FAKTUMAI',
-    landingHeading: 'Software products, automation and AI-assisted development',
-    landingLead:
-      'FaktumAI designs and builds software products, automation solutions and custom digital systems.',
+    landingEyebrow: 'FaktumAI · Small software company',
+    landingHeading: 'Custom software',
+    landingAccent: 'and automation',
+    landingLead: 'We build web services, mobile apps and tools that automate everyday work.',
     landingSupporting:
-      'Our background combines software development, engineering and technical project management.',
-    ctaProjects: 'View projects',
-    ctaAbout: 'About FaktumAI',
-    operatingEyebrow: 'HOW WE BUILD',
-    operatingHeading: 'Lean development, controlled delivery',
-    operatingIntro:
-      'AI accelerates implementation while architecture, requirements, testing and approval remain controlled.',
-    operatingCardProblemHeading: 'Problem first',
-    operatingCardProblemBody:
-      'We define the use case and requirements before making technology decisions.',
-    operatingCardAiHeading: 'AI-assisted implementation',
-    operatingCardAiBody:
-      'AI models and agents support design, software development, testing and documentation.',
-    operatingCardTestHeading: 'Test, measure, improve',
-    operatingCardTestBody:
-      'A working first version is built early and improved using test results and real use.',
-    mvpEyebrow: 'MVP DEVELOPMENT',
-    mvpHeading: 'From idea to a working MVP',
-    mvpBody1:
-      'We can quickly define the scope of a first working version based on a software idea, internal tool or process to be digitised.',
-    mvpBody2:
-      'Scope, schedule and technology are defined by the actual use case. The goal is a working MVP without a heavy development organisation.',
-    mvpCta: 'Tell us about your project',
-    projectsLabel: 'PROJECTS',
-    projectsTitle: 'Products & implementations',
-    projectsLead:
-      'FaktumAI products and implementations show what we build in practice: local AI, mobile applications, e-commerce automation, and data and search systems.',
+      'Hire us for one integration or the entire project. We manage the work, write and test the code, and deploy the software.',
+    ctaProjects: 'See our work',
+    ctaContact: 'Tell us about your project',
+    navServices: 'Services',
+    navContact: 'Contact us',
+    servicePlanning: 'Project management and design',
+    servicePlanningBody:
+      'We define the scope, choose the technology and plan the schedule. We can also manage a project already in progress.',
+    serviceDevelopment: 'Software development',
+    serviceDevelopmentBody:
+      'We build internal tools, web services and mobile apps. We can deliver a first working version or extend your existing software.',
+    serviceAutomation: 'Integration and automation',
+    serviceAutomationBody:
+      'We connect systems through APIs. For example, orders can pass directly from your online store to the warehouse without manual data entry.',
+    projectStart: 'Getting started',
+    projectQuestion: 'What would you like to achieve?',
+    projectBrief:
+      'Tell us who will use the software and what you want to change about how they work. A short email is enough. Together we’ll agree on the scope of the first version and how to test it.',
+    projectsLabel: 'Projects',
+    projectsTitle: 'Products and projects',
+    projectsLead: 'Alongside client work, we develop our own products. See how each one works and where it is in development.',
+    featuredTitle: 'Software in use',
+    featuredLead: 'Alongside client work, we build our own products. These three applications automate live captioning, news publishing and sale pricing.',
+    rssTitle: 'Hire FaktumAI for custom software development',
+    rssIntro: 'Hire us to manage a project, build a specific feature or deliver a complete application. Contact Marko Virta at marko@faktum-ai.com.',
     latestNewsTitle: 'Latest news',
     allNews: 'All news →',
     aboutLead:
-      'FaktumAI is a modern software house that builds its own software products and commercially oriented solutions with a very lean, AI-assisted operating model. The site serves both as the home of FaktumAI products and as a publisher of AI news, analysis, and tool reviews.',
+      'FaktumAI is a small software company. We build custom software and automate workflows for clients while developing our own products. You can hire us for a specific task or an entire project.',
     footerLegal: 'Legal',
     footerPrivacy: 'Privacy',
     footerCookies: 'Cookies',
@@ -227,9 +207,11 @@ export interface NavItem {
 
 export function getNavItems(locale: Locale): NavItem[] {
   return [
-    { href: categoryPath(locale, 'news'), label: t(locale, 'navNews') },
+    { href: `${homePath(locale)}#${locale === 'fi' ? 'palvelut' : 'services'}`, label: t(locale, 'navServices') },
     { href: categoryPath(locale, 'projects'), label: t(locale, 'navProjects') },
     { href: categoryPath(locale, 'about'), label: t(locale, 'navAbout') },
+    { href: categoryPath(locale, 'news'), label: t(locale, 'navNews') },
+    { href: contactPath(locale), label: t(locale, 'navContact'), highlight: true },
   ];
 }
 

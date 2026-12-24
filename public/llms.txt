@@ -1,56 +1,27 @@
 # FaktumAI
 
-> Kaksikielinen sivusto ohjelmistotuotteista, automaatiosta ja AI-avusteisesta ohjelmistokehityksestä sekä uutisista, analyyseista, haastatteluista ja työkaluarvioista. Suomenkielinen sisältö on oletuksena, englanninkielinen sisältö polussa /en/.
+> FaktumAI on pieni ohjelmistotalo, joka tekee ohjelmistoja ja automaatiota tilaustyönä. Asiakas voi tilata projektinjohdon, yhden työvaiheen tai koko toteutuksen määrittelystä koodaukseen, testaukseen ja käyttöönottoon.
 
-## Site (Finnish)
+FaktumAI suunnittelee ja toteuttaa verkkopalveluja, mobiilisovelluksia, sisäisiä työkaluja ja järjestelmäintegraatioita. Tekoälyä käytetään kehityksen apuna. Tekninen vastuu ja laadunvarmistus kuuluvat FaktumAI:lle.
 
-- URL: https://www.faktum-ai.com
-- Language: Finnish (fi-FI)
-- RSS: https://www.faktum-ai.com/rss.xml
-- Sitemap: https://www.faktum-ai.com/sitemap-index.xml
-- Topics: https://www.faktum-ai.com/aiheet/
+## Tilaustyöt ja yhteydenotto
 
-## Important areas (Finnish)
+- [Ota yhteyttä](https://www.faktum-ai.com/yhteystiedot/) – Marko Virta, marko@faktum-ai.com. Alkuun riittää kuvaus tarpeesta.
+- [Ohjelmistopalvelut](https://www.faktum-ai.com/#palvelut) – projektinjohto, suunnittelu, ohjelmistokehitys, integraatiot ja automaatio.
+- [Tietoa FaktumAI:sta](https://www.faktum-ai.com/tietoa/) – tekninen tausta ja tapa toteuttaa projekteja.
 
-- Home: https://www.faktum-ai.com/
-- News: https://www.faktum-ai.com/uutiset/
-- Projects: https://www.faktum-ai.com/projektit/
-- About: https://www.faktum-ai.com/tietoa/
+## Omat tuotteet ja projektit
 
-## Content types (Finnish)
+- [SermoVox Cloud](https://www.faktum-ai.com/projektit/sermovox/) – puheen tekstitys ja kääntäminen tilaisuuksissa.
+- [EuroNyt](https://www.faktum-ai.com/projektit/euronyt/) – monikielinen uutispalvelu ja automatisoitu julkaisuprosessi.
+- [Shopify Sale Manager](https://www.faktum-ai.com/projektit/shopify-sale-manager/) – verkkokaupan tarjoushintojen hallinta ja automatisointi.
+- [Kaikki projektit](https://www.faktum-ai.com/projektit/) – myös kehityksessä ja testauksessa olevat sovellukset.
 
-- /uutiset/ — AI-uutiset ja sääntely (suomalainen konteksti)
-- /analyysit/ — Syvälliset analyysit (markkinat, infrastruktuuri, liiketoimintamallit)
-- /haastattelut/ — Haastattelutiivistelmät
-- /tyokalut/ — Työkaluarviot rakentajille
+## Julkaisut ja sivuston muut tiedot
 
-## Site (English)
-
-- URL: https://www.faktum-ai.com/en/
-- Language: English (en)
-- English LLM index: https://www.faktum-ai.com/en/llms.txt
-
-## Important areas (English)
-
-- Home: https://www.faktum-ai.com/en/
-- News: https://www.faktum-ai.com/en/news/
-- Projects: https://www.faktum-ai.com/en/projects/
-- About: https://www.faktum-ai.com/en/about/
-
-## Content types (English)
-
-- /en/news/ — AI news and regulatory updates
-- /en/analysis/ — In-depth analysis (markets, infrastructure, business models)
-- /en/interviews/ — Interview summaries
-- /en/tools/ — Tool reviews for builders
-- /en/topics/ — Topic index
-
-## Editorial line
-
-Journalistic, technical, source-backed. Not hype. Claims and uncertainty are separated. Raw third-party material is rewritten as FaktumAI analysis. Same slugs in FI and EN where both exist.
-
-## Contact
-
-- marko@faktum-ai.com
-- About (FI): https://www.faktum-ai.com/tietoa/
-- About (EN): https://www.faktum-ai.com/en/about/
+- [Uutiset](https://www.faktum-ai.com/uutiset/) – tekoälyuutisia, analyyseja, haastatteluja ja työkaluarvioita.
+- [Aiheet](https://www.faktum-ai.com/aiheet/) – julkaisut avainsanoittain.
+- [RSS-syöte](https://www.faktum-ai.com/rss.xml)
+- [Sivukartta](https://www.faktum-ai.com/sitemap-index.xml)
+- [English website](https://www.faktum-ai.com/en/)
+- [English LLM index](https://www.faktum-ai.com/en/llms.txt)

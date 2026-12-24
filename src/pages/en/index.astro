@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LandingHero from '../../components/sections/LandingHero.astro';
-import MvpSection from '../../components/sections/MvpSection.astro';
-import OperatingModel from '../../components/sections/OperatingModel.astro';
+import Services from '../../components/sections/Services.astro';
+import ProjectStart from '../../components/sections/ProjectStart.astro';
 import ProjectShowcase from '../../components/sections/ProjectShowcase.astro';
 import { organizationJsonLd, websiteJsonLd } from '../../utils/seo';
 import { t } from '../../i18n/ui';
@@ -17,11 +17,11 @@ const locale = 'en' as const;
   ogImage="/images/brand/faktumai-og-2026-08.webp"
   ogImageWidth={1200}
   ogImageHeight={630}
-  ogImageAlt="FaktumAI – Software products, automation and AI-assisted development"
+  ogImageAlt={t(locale, 'homeMetaTitle')}
   jsonLd={[organizationJsonLd('en'), websiteJsonLd('en')]}
 >
   <LandingHero locale={locale} />
-  <ProjectShowcase locale={locale} limit={3} showAllLink={true} />
-  <MvpSection locale={locale} />
-  <OperatingModel locale={locale} />
+  <Services locale={locale} />
+  <ProjectShowcase locale={locale} featured />
+  <ProjectStart locale={locale} />
 </BaseLayout>

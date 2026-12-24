@@ -17,12 +17,13 @@ const enHref = translatePath(pathname, 'en');
     href={fiHref}
     hreflang="fi"
     class:list={[
-      'flex h-8 min-w-[2.25rem] items-center justify-center rounded-md px-1 text-[10px] font-semibold tracking-wide transition',
+      'flex h-8 min-w-[2.25rem] items-center justify-center rounded-md px-1 text-xs font-semibold tracking-wide transition',
       currentLocale === 'fi'
         ? 'bg-cyan-500/15 ring-1 ring-cyan-500/40'
         : 'opacity-70 hover:opacity-100',
     ]}
-    aria-label={t('fi', 'langFi')}
+    lang="fi"
+    aria-label={`FI – ${t('fi', 'langFi')}`}
     aria-current={currentLocale === 'fi' ? 'page' : undefined}
     title={t('fi', 'langFi')}
   >
@@ -32,15 +33,16 @@ const enHref = translatePath(pathname, 'en');
     href={enHref}
     hreflang="en"
     class:list={[
-      'flex h-8 min-w-[2.25rem] items-center justify-center rounded-md px-1 text-[10px] font-semibold tracking-wide transition',
+      'flex h-8 min-w-[2.25rem] items-center justify-center rounded-md px-1 text-xs font-semibold tracking-wide transition',
       currentLocale === 'en'
         ? 'bg-cyan-500/15 ring-1 ring-cyan-500/40'
         : 'opacity-70 hover:opacity-100',
     ]}
-    aria-label={t('en', 'langEn')}
+    lang="en"
+    aria-label={`EN – ${t('en', 'langEn')}`}
     aria-current={currentLocale === 'en' ? 'page' : undefined}
     title={t('en', 'langEn')}
   >
-    ENG
+    EN
   </a>
 </div>

@@ -9,6 +9,7 @@ export type ProjectStatus = 'pilot' | 'development' | 'research' | 'live';
 export interface ProjectImage {
   src: string;
   alt: string;
+  background?: string;
   fit?: 'contain' | 'cover';
 }
 
@@ -141,6 +142,7 @@ export const projects: Project[] = [
     logo: sermovoxLogo,
     image: {
       src: '/images/projects/sermovox.webp',
+      background: '#000000',
       alt: 'SermoVox Cloud — FaktumAI',
       fit: 'contain',
     },
@@ -268,6 +270,7 @@ export const projects: Project[] = [
     logo: euronytLogo,
     image: {
       src: '/images/projects/euronyt.webp',
+      background: '#141412',
       alt: 'EuroNyt',
       fit: 'contain',
     },
@@ -548,13 +551,14 @@ export const projects: Project[] = [
     status: 'live',
     image: {
       src: '/images/projects/shopify-sale-manager.webp',
+      background: '#fafafa',
       alt: 'Shopify Sale Manager – ecommerce sales dashboard with order and analytics visualization',
       fit: 'contain',
     },
     locales: {
       fi: {
         title: 'Shopify Sale Manager',
-        description: 'Shopify-kaupan myynnin hallinta- ja automaatioratkaisu.',
+        description: 'Työkalu automatisoi tarjoushintojen päivityksiä H&J Pirttisen verkkokaupassa.',
         status: 'Tuotantokäytössä / tuotteistus',
         detail: {
           lead:
@@ -592,7 +596,7 @@ export const projects: Project[] = [
       },
       en: {
         title: 'Shopify Sale Manager',
-        description: 'Shopify store sale pricing management and automation tool.',
+        description: 'The tool automates sale price updates for H&J Pirttinen’s online store.',
         status: 'In production / productisation',
         detail: {
           lead:

@@ -1,0 +1,30 @@
+---
+import type { Locale } from '../../i18n/config';
+import { contactPath } from '../../i18n/paths';
+import { t } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<section class="container-site">
+  <div class="mx-auto grid max-w-6xl gap-7 border-t border-[var(--color-border)] pt-12 md:grid-cols-[2fr_1fr] md:items-center md:gap-12 lg:pt-16">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-400">
+        {t(locale, 'projectStart')}
+      </p>
+      <h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">{t(locale, 'projectQuestion')}</h2>
+      <p class="mt-4 max-w-2xl leading-relaxed text-[var(--color-text-dim)]">{t(locale, 'projectBrief')}</p>
+    </div>
+    <div class="md:justify-self-center">
+      <a href={contactPath(locale)} class="btn-primary min-h-11 px-5">{t(locale, 'ctaContact')}</a>
+      <p class="mt-4 text-sm">
+        Marko Virta
+        <a href="mailto:marko@faktum-ai.com" class="mt-1 block text-cyan-300 hover:underline">marko@faktum-ai.com</a>
+      </p>
+    </div>
+  </div>
+</section>

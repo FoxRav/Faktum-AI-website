@@ -1,34 +1,27 @@
 # FaktumAI
 
-> Bilingual website focused on software products, automation and AI-assisted software development, with a content section covering news, analysis, interviews and tool reviews. Finnish is the default language and English content is available under /en/.
+> FaktumAI is a small software company that develops custom software and automates workflows for clients. Clients can commission project management, a single task or an entire project from specification to coding, testing and deployment.
 
-## Site (English)
+FaktumAI designs and builds web services, mobile apps, internal tools and integrations. The company uses AI to assist development and takes responsibility for technical decisions and quality assurance.
 
-- URL: https://www.faktum-ai.com/en/
-- Language: English (en)
-- Sitemap: https://www.faktum-ai.com/sitemap-index.xml
-- Topics: https://www.faktum-ai.com/en/topics/
-- Finnish edition: https://www.faktum-ai.com/
+## Custom software and enquiries
 
-## Important areas (English)
+- [Contact FaktumAI](https://www.faktum-ai.com/en/contact/) – Marko Virta, marko@faktum-ai.com. A short description of the work is enough to get started.
+- [Software services](https://www.faktum-ai.com/en/#services) – project management, design, development, integration and automation.
+- [About FaktumAI](https://www.faktum-ai.com/en/about/) – engineering background and approach to projects.
 
-- Home: https://www.faktum-ai.com/en/
-- News: https://www.faktum-ai.com/en/news/
-- Projects: https://www.faktum-ai.com/en/projects/
-- About: https://www.faktum-ai.com/en/about/
+## In-house products and projects
 
-## Content types
+- [SermoVox Cloud](https://www.faktum-ai.com/en/projects/sermovox/) – live captions and translation for events.
+- [EuroNyt](https://www.faktum-ai.com/en/projects/euronyt/) – a multilingual news service with an automated publishing process.
+- [Shopify Sale Manager](https://www.faktum-ai.com/en/projects/shopify-sale-manager/) – automated management of sale prices for online stores.
+- [All projects](https://www.faktum-ai.com/en/projects/) – includes applications in development and testing.
 
-- /en/news/ — AI news and regulatory updates
-- /en/analysis/ — In-depth analysis (markets, infrastructure, business models)
-- /en/interviews/ — Interview summaries
-- /en/tools/ — Tool reviews for builders
+## Publications and site information
 
-## Editorial line
-
-Journalistic, technical, source-backed. Not hype. Claims and uncertainty are separated. Raw third-party material is rewritten as FaktumAI analysis. Articles share the same slug as the Finnish edition where both exist.
-
-## Contact
-
-- marko@faktum-ai.com
-- About: https://www.faktum-ai.com/en/about/
+- [News](https://www.faktum-ai.com/en/news/) – AI news, analysis, interviews and tool reviews.
+- [Topics](https://www.faktum-ai.com/en/topics/) – articles by topic.
+- [RSS feed](https://www.faktum-ai.com/en/rss.xml)
+- [Sitemap](https://www.faktum-ai.com/sitemap-index.xml)
+- [Finnish website](https://www.faktum-ai.com/)
+- [Finnish LLM index](https://www.faktum-ai.com/llms.txt)

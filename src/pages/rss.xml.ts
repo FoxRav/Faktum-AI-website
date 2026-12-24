@@ -1,21 +1,4 @@
-import rss from '@astrojs/rss';
-import { getAllArticles, getArticleUrl, getCategoryLabel } from '../utils/content';
-import type { APIContext } from 'astro';
+import type { APIRoute } from 'astro';
+import { buildFeed } from '../utils/rss';
 
-export async function GET(context: APIContext) {
-  const articles = await getAllArticles();
-
-  return rss({
-    title: 'FaktumAI',
-    description: 'FaktumAI:n uutiset, analyysit, haastattelut ja työkaluarviot.',
-    site: context.site ?? 'https://www.faktum-ai.com',
-    items: articles.map((article) => ({
-      title: article.data.title,
-      description: article.data.description,
-      pubDate: article.data.date,
-      link: getArticleUrl(article),
-      categories: [getCategoryLabel(article), ...article.data.tags],
-    })),
-    customData: '<language>fi-fi</language>',
-  });
-}
+export const GET: APIRoute = ({ site }) => buildFeed('fi', site);

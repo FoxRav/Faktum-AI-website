@@ -19,32 +19,33 @@ const projectsHref = categoryPath(locale, 'projects');
       Mikä FaktumAI on?
     </h1>
     <div class="prose-faktum mt-8 max-w-3xl">
+      <p>{t(locale, 'aboutLead')}</p>
+
+      <h2>Mitä meiltä voi tilata?</h2>
       <p>
-        FaktumAI on ohjelmistotuotteita ja automaatioratkaisuja kehittävä ohjelmistotalo. Kehitämme omia ohjelmistotuotteita, automaatioratkaisuja ja kaupallistamiseen tähtääviä digitaalisia palveluja AI-avusteisella, kevyellä tuotantomallilla.
+        Suunnittelemme ja toteutamme verkkopalveluja, mobiilisovelluksia, sisäisiä työkaluja ja automaatioita.
+        Jos työ vaatii nykyisten järjestelmien yhdistämistä, toteutamme niiden väliset rajapinnat.
+      </p>
+      <p>
+        Voimme myös ottaa vastuun projektinjohdosta. Selvitämme käyttäjien tarpeet, rajaamme ensimmäisen
+        version ja sovimme aikataulusta. Kirjoitamme koodin, testaamme ohjelmiston ja autamme käyttöönotossa.
       </p>
 
+      <h2>Insinööritausta</h2>
       <p>
-        Taustamme yhdistää kone- ja tuotantotekniikan, teollisen suunnittelun sekä rakennus- ja saneeraushankkeiden projektinhallinnan. Yhdistämme teknisen suunnittelun, projektijohtamisen ja agenttiavusteisen ohjelmistokehityksen samaan toimintamalliin.
+        Taustamme ulottuu kone- ja tuotantotekniikkaan, teolliseen suunnitteluun sekä rakennus- ja
+        saneeraushankkeiden projektinjohtoon. Aloitamme ohjelmistotyön selvittämällä, miten työ
+        käytännössä tehdään ja missä vaiheessa uusi ohjelmisto auttaisi.
       </p>
 
-      <h2>Ohjelmistot ja digitaaliset tuotteet</h2>
-      <p>
-        Kehitämme omia ohjelmistotuotteita ja digitaalisia palveluja käytännön tarpeisiin. Tavoitteena on rakentaa toimivia ratkaisuja, testata niitä todellisessa käytössä ja viedä parhaat projektit kohti tuotteistamista ja kaupallista käyttöä.
-      </p>
-
-      <h2>Projektinhallinta ja tekninen osaaminen</h2>
-      <p>
-        FaktumAI:n osaamispohjaan kuuluu ohjelmistokehityksen lisäksi kone- ja tuotantotekniikkaa, teknistä suunnittelua sekä rakennus- ja saneeraushankkeiden projektinhallintaa. Tämä tausta vaikuttaa siihen, miten projekteja määritellään, vaiheistetaan ja johdetaan.
-      </p>
-
-      <h2>AI-avusteinen toimintamalli</h2>
+      <h2>Tekoäly kehitystyössä</h2>
       <p>
         AI toimii FaktumAI:ssa kehitystyön välineenä. Hyödynnämme kielimalleja ja ohjelmistoagentteja suunnittelussa, koodauksessa, testauksessa, dokumentoinnissa ja analyysissä. Tekninen vastuu, arkkitehtuuripäätökset ja lopullinen laadunvarmistus eivät kuitenkaan siirry tekoälylle.
       </p>
 
-      <h2>Projektit ja tuotteistaminen</h2>
+      <h2>Omat tuotteet ja projektit</h2>
       <p>
-        Osa projekteista on tutkimus- ja tuotekehitysvaiheessa, osa testauksessa ja osa jo tuotantokäytössä. Projektisivuilla kerrotaan avoimesti kunkin ratkaisun nykytila, tekninen suunta ja seuraavat kehitysvaiheet.
+        Osa projekteista on tutkimus- ja tuotekehitysvaiheessa, osa testauksessa ja osa jo tuotantokäytössä. <a href={projectsHref}>Projektisivuilla</a> kerrotaan avoimesti kunkin ratkaisun nykytila, tekninen suunta ja seuraavat kehitysvaiheet.
       </p>
 
       <h2>AI-uutiset ja muut julkaisut</h2>
@@ -53,16 +54,7 @@ const projectsHref = categoryPath(locale, 'projects');
       </p>
 
       <h2>Yhteystiedot</h2>
-      <dl class="mt-4 space-y-3 text-[var(--color-text-dim)]">
-        <div>
-          <dt class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-            Ohjelmistoprojekteihin, yhteistyöhön ja FaktumAI:n tuotteisiin liittyvissä asioissa ota yhteyttä
-          </dt>
-          <dd class="mt-1">
-            <a href={contactPath('fi')}>Yhteystiedot</a>
-          </dd>
-        </div>
-      </dl>
+      <p><a href={contactPath(locale)}>{t(locale, 'ctaContact')}</a></p>
     </div>
   </section>
 </BaseLayout>

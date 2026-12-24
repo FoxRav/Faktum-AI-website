@@ -6,9 +6,10 @@ import { projectPath, projectLocale } from '../../data/projects';
 interface Props {
   project: Project;
   locale: Locale;
+  compact?: boolean;
 }
 
-const { project, locale } = Astro.props;
+const { project, locale, compact = false } = Astro.props;
 const url = projectPath(locale, project.slug);
 const p = projectLocale(project, locale);
 const image = project.image;
@@ -18,7 +19,10 @@ const image = project.image;
   class="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] transition-colors hover:border-cyan-500/30 hover:bg-[var(--color-bg-soft)]"
 >
   <a href={url} class="flex flex-1 flex-col" data-project={project.slug}>
-    <figure class="relative aspect-square w-full overflow-hidden sm:aspect-[4/3]">
+    <figure
+      class:list={['relative w-full overflow-hidden', compact ? 'aspect-[2/1]' : 'aspect-square sm:aspect-[4/3]']}
+      style={{ backgroundColor: image?.background }}
+    >
       {image ? (
         <img
           src={image.src}

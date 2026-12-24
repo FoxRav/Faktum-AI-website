@@ -19,32 +19,33 @@ const projectsHref = categoryPath(locale, 'projects');
       What is FaktumAI?
     </h1>
     <div class="prose-faktum mt-8 max-w-3xl">
+      <p>{t(locale, 'aboutLead')}</p>
+
+      <h2>What can you hire us to do?</h2>
       <p>
-        FaktumAI is a software company developing software products and automation solutions. We develop our own software products, automation solutions and commercially oriented digital services using a lean, AI-assisted production model.
+        We design and build web services, mobile apps, internal tools and automations.
+        We also build integrations between systems you already use.
+      </p>
+      <p>
+        We can manage the project too. We identify what users need, define the scope of the first
+        version and agree on a schedule. We write the code, test the software and help you deploy it.
       </p>
 
+      <h2>Engineering background</h2>
       <p>
-        Our background combines mechanical and production engineering, industrial design, and project management for construction and renovation projects. We bring technical design, project leadership and agent-assisted software development into the same operating model.
+        Our background spans mechanical and production engineering, industrial design, and the management
+        of construction and renovation projects. We start by looking at how the work is done today
+        and where new software could help.
       </p>
 
-      <h2>Software and digital products</h2>
-      <p>
-        We develop our own software products and digital services around practical needs. The goal is to build working solutions, test them in real use and move the strongest projects toward productisation and commercial deployment.
-      </p>
-
-      <h2>Project management and technical expertise</h2>
-      <p>
-        In addition to software development, FaktumAI's expertise includes mechanical and production engineering, technical design, and project management for construction and renovation projects. This background influences how projects are defined, structured and managed.
-      </p>
-
-      <h2>AI-assisted operating model</h2>
+      <h2>How we use AI</h2>
       <p>
         At FaktumAI, AI is a development tool. We use language models and software agents to support design, coding, testing, documentation and analysis. Technical responsibility, architectural decisions and final quality assurance remain with people.
       </p>
 
-      <h2>Projects and productisation</h2>
+      <h2>Our products and projects</h2>
       <p>
-        Some projects are in research and development, some are in testing and others are already in production use. The project pages describe the current status, technical direction and next development stages of each solution.
+        Some projects are in research and development, some are in testing and others are already in production use. The <a href={projectsHref}>project pages</a> describe the current status, technical direction and next development stages of each solution.
       </p>
 
       <h2>AI news and other publications</h2>
@@ -53,16 +54,7 @@ const projectsHref = categoryPath(locale, 'projects');
       </p>
 
       <h2>Contact</h2>
-      <dl class="mt-4 space-y-3 text-[var(--color-text-dim)]">
-        <div>
-          <dt class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
-            For software projects, collaboration or questions about FaktumAI products, contact
-          </dt>
-          <dd class="mt-1">
-            <a href={contactPath('en')}>Contact</a>
-          </dd>
-        </div>
-      </dl>
+      <p><a href={contactPath(locale)}>{t(locale, 'ctaContact')}</a></p>
     </div>
   </section>
 </BaseLayout>

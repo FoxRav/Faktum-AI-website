@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../../i18n/config';
 import { contactPath } from '../../i18n/paths';
+import SoftwareDiagram from './SoftwareDiagram.astro';
 import { t } from '../../i18n/ui';
 
 interface Props {
@@ -8,25 +9,41 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const projectContactHref = contactPath(locale);
 ---
 
-<section class="container-site pt-16 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12">
-  <div class="mx-auto max-w-3xl">
-    <p class="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-400/80">
-      {t(locale, 'landingEyebrow')}
-    </p>
-    <h1 class="mt-6 font-sans text-4xl font-extrabold leading-[1.05] tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-[3.5rem]">
-      {t(locale, 'landingHeading')}
-    </h1>
-    <p class="mt-6 max-w-2xl text-xl text-[var(--color-text-dim)]">
-      {t(locale, 'landingLead')}
-    </p>
-    <p class="mt-4 max-w-2xl text-[var(--color-text-dim)]">
-      {t(locale, 'landingSupporting')}
-    </p>
-    <div class="mt-10 flex flex-wrap gap-3">
-      <a href={projectContactHref} class="btn-primary">{t(locale, 'mvpCta')}</a>
+<section class="container-site">
+  <div class="mx-auto grid max-w-6xl items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.13fr_1fr] lg:py-20">
+    <div class="min-w-0">
+      <p class="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">
+        <span class="h-px w-8 shrink-0 bg-cyan-400" aria-hidden="true"></span>
+        {t(locale, 'landingEyebrow')}
+      </p>
+      <h1 class:list={[
+        'mt-5 font-bold leading-[1.08] tracking-[-0.04em]',
+        locale === 'fi' ? 'text-[clamp(2.35rem,11vw,4.75rem)]' : 'text-[clamp(2rem,9.5vw,4rem)] lg:text-[clamp(3.25rem,4.7vw,4rem)]',
+      ]}>
+        {t(locale, 'landingHeading')}{' '}
+        <span class="block text-cyan-300">{t(locale, 'landingAccent')}</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-balance text-[var(--color-text)] sm:text-xl">
+        {t(locale, 'landingLead')}
+      </p>
+      <p class="mt-3 max-w-xl leading-relaxed text-pretty text-[var(--color-text-dim)]">
+        {t(locale, 'landingSupporting')}
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href={contactPath(locale)} class="btn-primary min-h-11 gap-3 px-5">
+          {t(locale, 'ctaContact')}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M1 8h13M9 3l5 5-5 5" />
+          </svg>
+        </a>
+        <a href={locale === 'fi' ? '#projektit' : '#projects'}
+          class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-cyan-300">
+          {t(locale, 'ctaProjects')} <span aria-hidden="true">↓</span>
+        </a>
+      </div>
     </div>
+    <SoftwareDiagram locale={locale} />
   </div>
 </section>
