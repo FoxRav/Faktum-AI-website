@@ -14,7 +14,7 @@ FaktumAI suunnittelee ja toteuttaa verkkopalveluja, mobiilisovelluksia, sisäisi
 
 - [SermoVox Cloud](https://www.faktum-ai.com/projektit/sermovox/) – puheen tekstitys ja kääntäminen tilaisuuksissa.
 - [EuroNyt](https://www.faktum-ai.com/projektit/euronyt/) – monikielinen uutispalvelu ja automatisoitu julkaisuprosessi.
-- [Shopify Sale Manager](https://www.faktum-ai.com/projektit/shopify-sale-manager/) – verkkokaupan tarjoushintojen hallinta ja automatisointi.
+- [Shopify Sale Manager](https://www.faktum-ai.com/projektit/shopify-sale-manager/) – asiakasesimerkki H&J Pirttisen verkkokaupasta. Kauppias voi päivittää saman tuotteen valittujen kokojen tarjoushinnat kerralla ja palauttaa alkuperäiset hinnat.
 - [Kaikki projektit](https://www.faktum-ai.com/projektit/) – myös kehityksessä ja testauksessa olevat sovellukset.
 
 ## Julkaisut ja sivuston muut tiedot

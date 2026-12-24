@@ -26,6 +26,9 @@ export interface ProductionReference {
   sourceName: string;
   sourceUrl: string;
   linkLabel: string;
+  heading: string;
+  before: string[];
+  now: string[];
 }
 
 export interface ProjectDetail {
@@ -552,82 +555,88 @@ export const projects: Project[] = [
     image: {
       src: '/images/projects/shopify-sale-manager.webp',
       background: '#fafafa',
-      alt: 'Shopify Sale Manager – ecommerce sales dashboard with order and analytics visualization',
+      alt: 'Shopify Sale Manager',
       fit: 'contain',
     },
     locales: {
       fi: {
         title: 'Shopify Sale Manager',
-        description: 'Työkalu automatisoi tarjoushintojen päivityksiä H&J Pirttisen verkkokaupassa.',
+        description: 'H&J Pirttisen verkkokaupassa yhdenkin tarjoushinnan asettaminen vaati monta klikkausta. Nyt saman tuotteen valitut koot saa tarjoukseen kerralla.',
+        imageAlt: 'Shopify Sale Managerin logo',
         status: 'Tuotantokäytössä / tuotteistus',
         detail: {
-          lead:
-            'Shopify Sale Manager on Shopify-verkkokaupan alennusmyyntien hallintaan kehitetty työkalu, joka automatisoi tarjoushintojen käsittelyä ja vähentää manuaalista hintojen ylläpitoa.',
-          whatItIs:
-             'Shopify Sale Manager syntyi käytännön verkkokauppatarpeesta: alennusmyyntien hallinnan pitää olla nopeaa, hallittavaa ja turvallista myös silloin, kun verkkokaupassa on paljon tuotteita ja tuotevariantteja.\n\nRatkaisun tavoitteena on tehdä kampanjojen ja tarjoushintojen hallinnosta järjestelmällisempää ja vähentää Shopify-kaupassa tehtävää toistuvaa manuaalista työtä.',
-          problem:
-            'Verkkokaupan alennusmyyntien hallinta muuttuu nopeasti työlääksi, kun tuotteita, tuotevariantteja ja eri hintatasoja on paljon. Hintojen muuttaminen käsin kasvattaa työmäärää ja lisää virheiden riskiä.\n\nShopify Sale Manager keskittää alennusmyyntien hinnanhallintaa yhteen hallittavaan prosessiin.',
-          solution:
-            'Kauppias hallitsee alennusmyyntiin liittyviä tuotteita ja hintoja Shopify-ympäristössä Sale Managerin avulla. Työkalu automatisoi toistuvia hinnanhallinnan vaiheita ja vähentää tarvetta tehdä samoja muutoksia käsin tuote tai variantti kerrallaan.',
-          audience: [
-            'Shopify-verkkokaupoille',
-            'verkkokaupoille, joilla on paljon tuotteita tai tuotevariantteja',
-            'toistuvia kampanjoita järjestäville verkkokaupoille',
-            'toimijoille, jotka haluavat vähentää manuaalista hinnanhallintaa',
-          ],
-          technical:
-            'Shopify Sale Manager on rakennettu Shopify-ympäristöön ja hyödyntää Shopifyn tarjoamia sovellus- ja hallintarajapintoja. Toteutuksen tavoitteena on pitää ratkaisu mahdollisimman lähellä Shopify-alustaa ja minimoida tarpeeton erillinen infrastruktuuri.',
-          currentState:
-            'Shopify Sale Manager on tuotantokäytössä, ja sitä kehitetään edelleen tuotteistettavaksi ratkaisuksi. Nykyinen tuotantokäyttö tarjoaa aidon käyttöympäristön, jossa työkalun toimintaa, käytettävyyttä ja kehitystarpeita voidaan arvioida oikean verkkokaupan prosesseissa.',
-          nextStep:
-            'Seuraava vaihe on tuotantokokemusten pohjalta tehtävä viimeistely, tuotteen yleiskäyttöisyyden parantaminen sekä Shopify-jakeluun liittyvien seuraavien vaiheiden arviointi.',
-          cta: {
-            heading: 'Tarvitsetko Shopify-kauppaasi tehokkaampaa alennusmyyntien hallintaa?',
-            text: 'Jos verkkokaupassasi on paljon tuotteita, tuotevariantteja tai toistuvia kampanjoita, voidaan selvittää, soveltuuko Shopify Sale Manager myös sinun käyttöösi.',
-            label: 'Ota yhteyttä',
-            href: contactPath('fi'),
-          },
+          lead: 'H&J Pirttisellä tarjoushinnat päivitettiin Shopifyssa käsin, variantti kerrallaan. Jo yksi tarjous vaati monta klikkausta. Nyt kauppias voi vahvistaa usean koon tarjoushinnat kerralla.',
+          serviceLink: { label: 'Kokeile esimerkkiä', href: '#esimerkki' },
+          whatItIs: 'Saman neuleen jokainen koko on Shopifyssa oma tuotevaihtoehtonsa eli variantti. Miten kauppias laittaa koot M ja L tarjoukseen ja jättää S-koon normaalihintaiseksi?',
           productionReference: {
-            sourceName: 'H&J Pirttisen verkkokaupassa',
+            sourceName: 'H&J Pirttinen',
             sourceUrl: 'https://pirttinen.fi/',
-            linkLabel: 'Tutustu verkkokauppaan →',
+            linkLabel: 'Tutustu H&J Pirttisen verkkokauppaan',
+            heading: 'Tarjoushinnat ennen ja nyt',
+            before: [
+              'Kauppias avasi neuleen tuotetiedot Shopifyssa ja valitsi M-koon.',
+              'Hän syötti M-koon tarjoushinnan käsin ja tallensi muutoksen.',
+              'L-kokoa varten hän kävi samat vaiheet läpi uudelleen, vaikka tarjoushinta oli sama.',
+            ],
+            now: [
+              'Kauppias avaa tuotteen Shopifyssa ja valitsee toiminnon ”Aseta prosenttialennus”.',
+              'Hän antaa alennusprosentin kerran, valitsee koot M ja L ja tarkistaa lasketut hinnat.',
+              'Hän vahvistaa molempien kokojen tarjoushinnat kerralla. S-koon hinta pysyy ennallaan.',
+            ],
+          },
+          solutionTitle: 'Mitä kauppiaan tehtäväksi jää?',
+          solution: 'Kauppias päättää, mitkä koot tulevat tarjoukseen, kuinka suuri alennus on ja milloin se poistetaan. Hän näkee uudet hinnat ennen vahvistusta. Jos vain M-koon tarjous päättyy, hän voi palauttaa sen hinnan ja jättää L-koon tarjoukseen.',
+          audience: [
+            'Kauppiaalle, joka haluaa alentaa vain tietyn koon tai värin hintaa.',
+            'Verkkokaupalle, jossa saman tuotteen useita vaihtoehtoja myydään samalla alennusprosentilla.',
+          ],
+          technicalTitle: 'Miten alkuperäiset hinnat säilyvät?',
+          technical: 'FaktumAI toteutti työkalun suoraan Shopifyn hallintaan. Sovellus tallentaa kunkin valitun variantin myyntihinnan ja vertailuhinnan ennen muutosta. Se kirjoittaa tarjoushinnan Shopifyn myyntihinnaksi ja aiemman myyntihinnan vertailuhinnaksi.\n\nJos joku muuttaa hintaa kesken kampanjan, sovellus pysäyttää palautuksen tarkistusta varten. Näin uusi hinta ei vahingossa korvaudu vanhalla.',
+          cta: {
+            heading: 'Mitä työvaihetta toistat verkkokaupassasi?',
+            text: 'Kerro, mitä tietoja muutat käsin ja missä vaiheessa työ alkaa toistua. Selvitetään yhdessä, mitä voisimme automatisoida.',
+            label: 'Kerro omasta työvaiheestasi',
+            href: contactPath('fi'),
           },
         },
       },
       en: {
         title: 'Shopify Sale Manager',
-        description: 'The tool automates sale price updates for H&J Pirttinen’s online store.',
+        description: 'Setting just one sale price used to take several clicks at H&J Pirttinen. The store can now discount selected sizes of a product together.',
+        imageAlt: 'Shopify Sale Manager logo',
         status: 'In production / productisation',
         detail: {
-          lead:
-            'Shopify Sale Manager is a tool developed for managing sale pricing in Shopify stores. It automates parts of promotional price management and reduces repetitive manual price maintenance.',
-          whatItIs:
-            'Shopify Sale Manager originated from a practical e-commerce requirement: managing a sale must remain fast, controlled and reliable even when a store contains large numbers of products and product variants. The goal is to make campaign and promotional price management more systematic and reduce repetitive manual work inside the Shopify store.',
-          problem:
-            'Managing sale prices becomes increasingly laborious when an online store contains many products, product variants and price levels. Updating prices manually increases workload and the risk of errors.\n\nShopify Sale Manager centralises sale-price management into one controlled process.',
-          solution:
-            'The merchant manages products and prices related to a sale through Sale Manager within the Shopify environment. The tool automates repetitive price-management steps and reduces the need to perform the same changes manually for each product or variant.',
-          audience: [
-            'Shopify merchants',
-            'online stores with large numbers of products or product variants',
-            'stores that run recurring sales campaigns',
-            'businesses that want to reduce manual price management',
-          ],
-          technical:
-            'Shopify Sale Manager is built for the Shopify environment and uses Shopify\'s application and administration interfaces. The implementation is designed to stay as close to the Shopify platform as possible and minimise unnecessary separate infrastructure.',
+          lead: 'H&J Pirttinen used to update sale prices manually in Shopify, one variant at a time. Even a single price change took several clicks. Now the merchant can confirm sale prices for several sizes at once.',
+          serviceLink: { label: 'Try the example', href: '#example' },
+          whatItIs: 'Shopify treats each size of a jumper as a separate product variant. How does the merchant put sizes M and L on sale while keeping size S at full price?',
           productionReference: {
-            sourceName: 'H&J Pirttinen\'s online store',
+            sourceName: 'H&J Pirttinen',
             sourceUrl: 'https://pirttinen.fi/',
-            linkLabel: 'Visit the online store →',
+            linkLabel: 'Visit H&J Pirttinen’s online store',
+            heading: 'Updating sale prices before and now',
+            before: [
+              'The merchant opened the jumper’s product page in Shopify and selected size M.',
+              'They entered the sale price for size M by hand and saved the change.',
+              'They repeated the same steps for size L, even though the sale price was identical.',
+            ],
+            now: [
+              'The merchant opens the product in Shopify and chooses “Set percentage sale”.',
+              'They enter the percentage once, select sizes M and L and review the calculated prices.',
+              'They confirm the sale prices for both sizes at once. Size S stays at full price.',
+            ],
           },
-          currentState:
-            'Shopify Sale Manager is in production use and continues to be developed toward a more broadly productised solution. The current deployment provides a real operating environment in which functionality, usability and development needs can be evaluated within actual e-commerce processes.',
-          nextStep:
-            'The next step is to refine the product based on production experience, improve its general applicability and evaluate the next stages of Shopify distribution.',
+          solutionTitle: 'What does the merchant still control?',
+          solution: 'The merchant decides which sizes to discount, by how much and when to end the sale. They review the new prices before confirming. If the sale ends for size M only, they can restore its price and keep size L on sale.',
+          audience: [
+            'Merchants who want to discount just one size or colour.',
+            'Online stores that apply the same percentage discount to several variants of one product.',
+          ],
+          technicalTitle: 'How does the app preserve the original prices?',
+          technical: 'FaktumAI built the tool into Shopify Admin. Before changing anything, the app saves the selling price and compare-at price for each selected variant. It then sets the sale price as the selling price and the previous selling price as the compare-at price.\n\nIf someone changes a price during the sale, the app pauses the restoration for review so that it does not overwrite the new price.',
           cta: {
-            heading: 'Need more efficient sale-price management for your Shopify store?',
-            text: 'If your store contains many products, product variants or recurring sales campaigns, we can assess whether Shopify Sale Manager could also fit your use case.',
-            label: 'Contact us',
+            heading: 'Which task do you repeat in your online store?',
+            text: 'Tell us what you update by hand and where the work starts to repeat. We can look at what to automate together.',
+            label: 'Tell us about your workflow',
             href: contactPath('en'),
           },
         },

@@ -14,7 +14,7 @@ FaktumAI designs and builds web services, mobile apps, internal tools and integr
 
 - [SermoVox Cloud](https://www.faktum-ai.com/en/projects/sermovox/) – live captions and translation for events.
 - [EuroNyt](https://www.faktum-ai.com/en/projects/euronyt/) – a multilingual news service with an automated publishing process.
-- [Shopify Sale Manager](https://www.faktum-ai.com/en/projects/shopify-sale-manager/) – automated management of sale prices for online stores.
+- [Shopify Sale Manager](https://www.faktum-ai.com/en/projects/shopify-sale-manager/) – a customer story from H&J Pirttinen’s online store. The merchant can discount selected sizes of one product together and restore their original prices.
 - [All projects](https://www.faktum-ai.com/en/projects/) – includes applications in development and testing.
 
 ## Publications and site information

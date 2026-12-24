@@ -1,36 +1,43 @@
 ---
 import type { ProductionReference } from '../../data/projects';
+import type { Locale } from '../../i18n/config';
 
 interface Props {
   reference: ProductionReference;
-  locale: 'fi' | 'en';
+  intro: string;
+  locale: Locale;
 }
 
-const { reference, locale } = Astro.props;
+const { reference, intro, locale } = Astro.props;
 const isEn = locale === 'en';
+const workflows = [
+  { title: isEn ? 'Before' : 'Ennen', steps: reference.before },
+  { title: isEn ? 'Now' : 'Nyt', steps: reference.now },
+];
 ---
 
-<section class="mb-12">
-  <h2 class="font-sans text-2xl font-bold tracking-tight text-[var(--color-text)] sm:text-3xl">
-    {isEn ? 'In production' : 'Tuotantokäytössä'}
-  </h2>
-  <div class="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-6">
-    <p class="text-[var(--color-text-dim)]">
-      {isEn ? 'Shopify Sale Manager is in production use in' : 'Shopify Sale Manager on tuotantokäytössä'}
-      {' '}
-      <strong class="text-[var(--color-text)]">{reference.sourceName}</strong>
-      {isEn && '. The solution has therefore been developed around the requirements of a real e-commerce operation rather than solely as a demonstration or technical prototype.'}
-      {!isEn && '. Ratkaisua on siis kehitetty todellisen verkkokaupan tarpeisiin eikä ainoastaan demonstraatioksi tai tekniseksi prototyypiksi.'}
-    </p>
-    <p class="mt-4">
-      <a
-        href={reference.sourceUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300"
-      >
-        {reference.linkLabel} <span aria-hidden="true">↗</span>
-      </a>
-    </p>
+<section class="mx-auto mt-12 max-w-5xl">
+  <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{reference.heading}</h2>
+  <p class="mt-4 max-w-3xl text-lg leading-relaxed text-[var(--color-text-dim)]">{intro}</p>
+  <div class="mt-6 grid gap-5 md:grid-cols-2">
+    {workflows.map(({ title, steps }, index) => (
+      <div class:list={[
+        'rounded-xl border p-5 sm:p-7',
+        index === 0 ? 'border-[var(--color-border)] bg-[var(--color-bg-elevated)]' : 'border-cyan-400/35 bg-cyan-400/5',
+      ]}>
+        <h3 class:list={['text-xl font-bold', index === 1 && 'text-cyan-300']}>{title}</h3>
+        <ol class="mt-5 list-decimal space-y-4 pl-5 leading-relaxed text-[var(--color-text-dim)] marker:font-semibold marker:text-[var(--color-text)]">
+          {steps.map((step) => <li class="pl-1">{step}</li>)}
+        </ol>
+      </div>
+    ))}
   </div>
+  <a
+    href={reference.sourceUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mt-5 inline-block text-sm font-semibold text-cyan-300 hover:underline"
+  >
+    {reference.linkLabel} <span aria-hidden="true">↗</span>
+  </a>
 </section>

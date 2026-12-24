@@ -7,6 +7,7 @@ import { categoryPath } from '../../i18n/paths';
 import { t } from '../../i18n/ui';
 import ProjectSection from './ProjectSection.astro';
 import ProductionReference from './ProductionReference.astro';
+import SalePriceExample from './SalePriceExample.astro';
 import Callout from './Callout.astro';
 import Disclaimer from './Disclaimer.astro';
 import CTASection from './CTASection.astro';
@@ -47,7 +48,7 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
     </nav>
 
     <div class="flex flex-col gap-8 lg:flex-row lg:items-start">
-      <div class="w-full lg:max-w-md">
+      <div class={detail.productionReference ? 'w-40 shrink-0 sm:w-56 lg:w-64' : 'w-full lg:max-w-md'}>
         {project.image ? (
           <img
             src={project.image.src}
@@ -83,7 +84,9 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
           )}
           <div class="min-w-0">
             <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cyan-400">
-              {p.status}
+              {detail.productionReference
+                ? `${isEn ? 'Customer story' : 'Asiakasesimerkki'} · ${detail.productionReference.sourceName}`
+                : p.status}
             </span>
             <h1 class="mt-3 font-sans text-3xl font-bold tracking-tight text-[var(--color-text)] sm:text-4xl">
               {p.title}
@@ -106,10 +109,18 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
     </div>
   </header>
 
+  {detail.productionReference && (
+    <ProductionReference reference={detail.productionReference} intro={detail.whatItIs} locale={locale} />
+  )}
+
+  {project.slug === 'shopify-sale-manager' && <SalePriceExample locale={locale} />}
+
   <div class="prose-faktum mx-auto mt-12 max-w-3xl">
-    <ProjectSection title={isEn ? 'What is it?' : 'Mikä se on?'}>
-      <div set:html={whatItIsHtml}></div>
-    </ProjectSection>
+    {!detail.productionReference && (
+      <ProjectSection title={isEn ? 'What is it?' : 'Mikä se on?'}>
+        <div set:html={whatItIsHtml}></div>
+      </ProjectSection>
+    )}
 
     {detail.pricing && (
       <ProjectSection title={detail.pricing.title}>
@@ -236,13 +247,6 @@ const aiRoleHtml = detail.aiRole ? toHtml(detail.aiRole) : '';
           <p>{para}</p>
         ))}
       </ProjectSection>
-    )}
-
-    {detail.productionReference && (
-      <ProductionReference
-        reference={detail.productionReference}
-        locale={locale}
-      />
     )}
 
     {detail.currentState && (

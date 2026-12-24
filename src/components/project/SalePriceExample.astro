@@ -1,0 +1,169 @@
+---
+import type { Locale } from '../../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const en = locale === 'en';
+const money = (value: number) => en ? `€${value}` : `${value} €`;
+const price = 50;
+const sizes = ['S', 'M', 'L'];
+const initialDiscount = 20;
+const labels = en ? {
+  confirm: 'Confirm discount',
+  remove: 'Remove selected discounts',
+  again: 'Try again',
+  preview: 'Preview',
+  current: 'Current price',
+  choose: 'Select at least one size.',
+  ready: 'Review the prices before confirming.',
+  active: 'On sale: {sizes}. Select the sizes to restore.',
+  restored: 'The original prices have been restored.',
+} : {
+  confirm: 'Vahvista alennus',
+  remove: 'Poista valitut alennukset',
+  again: 'Kokeile uudelleen',
+  preview: 'Esikatselu',
+  current: 'Hinta nyt',
+  choose: 'Valitse vähintään yksi koko.',
+  ready: 'Tarkista hinnat ennen vahvistusta.',
+  active: 'Tarjouksessa: {sizes}. Valitse koot, joiden hinnat haluat palauttaa.',
+  restored: 'Alkuperäiset hinnat on palautettu.',
+};
+---
+
+<section id={en ? 'example' : 'esimerkki'} class="mx-auto mt-14 max-w-3xl scroll-mt-24">
+  <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">
+    {en ? 'One jumper, three sizes' : 'Yksi neule, kolme kokoa'}
+  </h2>
+  <p class="mt-4 leading-relaxed text-[var(--color-text-dim)]">
+    {en
+      ? 'In this example, a 20% discount brings sizes M and L down from €50 to €40. Size S stays at €50. When the merchant removes the discount, the original €50 price returns.'
+      : 'Esimerkissä 20 prosentin alennus laskee M- ja L-kokojen hinnan 50 eurosta 40 euroon. S-koko maksaa koko ajan 50 euroa. Kun kauppias poistaa alennuksen, M ja L maksavat jälleen 50 euroa.'}
+  </p>
+
+  <div data-sale-demo data-labels={JSON.stringify(labels)} data-price={price} hidden
+    class="mt-6 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-4 sm:p-7">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <h3 class="font-semibold">{en ? 'Try a sale' : 'Kokeile kampanjaa'}</h3>
+      <label class="flex items-center gap-3 text-sm text-[var(--color-text-dim)]">
+        {en ? 'Discount' : 'Alennus'}
+        <select class="min-h-11 rounded-lg border border-slate-500 bg-[var(--color-bg)] px-3 text-base font-semibold text-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-400">
+          {[10, 20, 30].map((rate) => (
+            <option value={rate} selected={rate === initialDiscount}>{rate}{en ? '%' : ' %'}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+
+    <table class="mt-5 w-full text-left text-sm tabular-nums sm:text-base">
+      <caption class="sr-only">{en ? 'Jumper prices by size' : 'Neuleen hinnat koon mukaan'}</caption>
+      <thead class="text-[var(--color-text-dim)]">
+        <tr class="border-b border-slate-600">
+          <th scope="col" class="pb-3 font-medium">{en ? 'Size' : 'Koko'}</th>
+          <th scope="col" class="pb-3 text-right font-medium">{en ? 'Original' : 'Alkuhinta'}</th>
+          <th scope="col" data-column class="w-2/5 pb-3 text-right font-medium">{labels.preview}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {sizes.map((size) => (
+          <tr class="border-b border-[var(--color-border)]">
+            <th scope="row" class="py-1">
+              <label class="inline-flex min-h-11 items-center gap-3 pr-3">
+                <input type="checkbox" value={size} checked={size !== 'S'}
+                  class="h-5 w-5 accent-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400" />
+                {size}
+              </label>
+            </th>
+            <td class="text-right text-[var(--color-text-dim)]">{money(price)}</td>
+            <td class="text-right font-semibold" data-result>{money(price)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <p role="status" class="mt-4 text-sm text-[var(--color-text-dim)]"></p>
+    <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+      <button type="button" class="btn-primary min-h-11 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60" data-action>
+        {labels.confirm}
+      </button>
+      <button type="button" class="min-h-11 cursor-pointer text-sm font-medium text-cyan-300 hover:underline" data-reset>
+        {en ? 'Reset example' : 'Palauta alkutilanne'}
+      </button>
+    </div>
+  </div>
+  <p class="mt-4 text-sm text-[var(--color-text-dim)]">
+    {en
+      ? 'The prices are illustrative. This example runs in your browser and does not change anything in the store.'
+      : 'Hinnat ovat esimerkkihintoja. Kokeilu toimii selaimessasi eikä muuta verkkokaupan tietoja.'}
+  </p>
+</section>
+
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-sale-demo]');
+  if (demo) {
+    const labels = JSON.parse(demo.dataset.labels!);
+    const price = Number(demo.dataset.price);
+    const currency = new Intl.NumberFormat(document.documentElement.lang === 'fi' ? 'fi-FI' : 'en-IE', {
+      style: 'currency', currency: 'EUR', maximumFractionDigits: 0, minimumFractionDigits: 0,
+    });
+    const discount = demo.querySelector('select')!;
+    const sizes = Array.from(demo.querySelectorAll('input'));
+    const column = demo.querySelector<HTMLElement>('[data-column]')!;
+    const status = demo.querySelector<HTMLElement>('[role="status"]')!;
+    const action = demo.querySelector<HTMLButtonElement>('[data-action]')!;
+    const reset = demo.querySelector<HTMLButtonElement>('[data-reset]')!;
+    const onSale = new Set<string>();
+    let phase: 'preview' | 'active' | 'restored' = 'preview';
+
+    function render() {
+      const preview = phase === 'preview';
+      const restored = phase === 'restored';
+      const salePrice = price * (100 - Number(discount.value)) / 100;
+      discount.disabled = !preview;
+      column.textContent = preview ? labels.preview : labels.current;
+
+      for (const size of sizes) {
+        const reduced = preview ? size.checked : onSale.has(size.value);
+        size.disabled = !preview && !reduced;
+        const cell = size.closest('tr')!.querySelector<HTMLElement>('[data-result]')!;
+        cell.textContent = currency.format(reduced ? salePrice : price);
+        cell.classList.toggle('text-cyan-300', reduced);
+      }
+
+      action.disabled = !restored && !sizes.some(size => size.checked);
+      action.textContent = preview ? labels.confirm : restored ? labels.again : labels.remove;
+      reset.hidden = restored;
+      status.textContent = action.disabled ? labels.choose : preview ? labels.ready : restored
+        ? labels.restored
+        : labels.active.replace('{sizes}', [...onSale].join(', '));
+    }
+
+    function restart() {
+      phase = 'preview';
+      onSale.clear();
+      discount.selectedIndex = [...discount.options].findIndex(option => option.defaultSelected);
+      for (const size of sizes) size.checked = size.defaultChecked;
+      render();
+    }
+
+    demo.addEventListener('change', render);
+    reset.addEventListener('click', restart);
+    action.addEventListener('click', () => {
+      if (phase === 'restored') return restart();
+      for (const size of sizes) {
+        if (!size.checked) continue;
+        if (phase === 'preview') onSale.add(size.value);
+        else onSale.delete(size.value);
+      }
+      phase = onSale.size ? 'active' : 'restored';
+      for (const size of sizes) size.checked = onSale.has(size.value);
+      render();
+    });
+
+    restart();
+    demo.hidden = false;
+  }
+</script>
