@@ -17,7 +17,7 @@ video:
   captions: /video/julkinen-raha/lapua-2025.vtt
   narrated: true
   alt: "Animaatio: kamera lentää talvisen Lapuan yllä tuomiokirkolta kaupungintalolle, Simpsiölle, uudelle uimahallille ja Kosolan risteykseen. Setelipinot näyttävät tulot 56,8, investoinnit 13,2, Kerkän hinnan 3,2, uimahallin sopimukset 14,05 ja velan 73,5 miljoonaa euroa."
-  caption: "Yksi setelinippu on 5 000 euroa, ja se on kuvassa noin 70 kertaa oikeaa suurempi. Mainos: videon lopussa on H & J Pirttisen mainos (kohta 1:18–1:24). Yritys on FaktumAI:n asiakas ja käyttää FaktumAI:n tekemää sovellusta. Mainos ei liity kaupungin lukuihin."
+  caption: "Lento Lapuan yllä näyttää, mistä kaupungin rahat tulivat vuonna 2025, mihin ne käytettiin ja miksi velka kasvoi."
 sources:
   - title: Tilinpäätös 2025
     url: https://lapua.fi/wp-content/uploads/2026/06/Tilinpaatos_2025_allekirjoitettu_25.5.2026-2.pdf
