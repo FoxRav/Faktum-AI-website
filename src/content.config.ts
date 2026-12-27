@@ -91,7 +91,25 @@ const toolsEn = defineCollection({
   schema: articleSchema,
 });
 
+/** Varha section: public health care money in Southwest Finland. Finnish only. */
+const varha = defineCollection({
+  loader: glob({ base: './src/content/varha', pattern: '**/*.{md,mdx}' }),
+  schema: articleSchema.extend({
+    evidence: z.enum(['vahvistettu', 'laskettu', 'todennäköinen', 'avoin']),
+    dataPeriod: z.string(),
+    video: z.object({
+      av1: z.string(),
+      h264: z.string(),
+      poster: z.string(),
+      shareImage: z.string(),
+      alt: z.string(),
+      caption: z.string(),
+    }),
+  }),
+});
+
 export const collections = {
+  varha,
   news,
   analysis,
   interviews,

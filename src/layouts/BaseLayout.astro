@@ -21,6 +21,8 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** e.g. "noindex, follow" for 404 and thin pages */
   robots?: string;
+  /** Set to false when the page has no version in the other language. */
+  translated?: boolean;
 }
 
 const {
@@ -37,6 +39,7 @@ const {
   articleTags = [],
   jsonLd,
   robots = 'index, follow',
+  translated = true,
 } = Astro.props;
 
 const locale = getLocaleFromPath(path);
@@ -65,9 +68,13 @@ const jsonLdItems = jsonLd
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="fi" href={alternateFi} />
-    <link rel="alternate" hreflang="en" href={alternateEn} />
-    <link rel="alternate" hreflang="x-default" href={alternateFi} />
+    {translated && (
+      <>
+        <link rel="alternate" hreflang="fi" href={alternateFi} />
+        <link rel="alternate" hreflang="en" href={alternateEn} />
+        <link rel="alternate" hreflang="x-default" href={alternateFi} />
+      </>
+    )}
     <meta property="og:site_name" content="FaktumAI" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

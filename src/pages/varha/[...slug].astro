@@ -1,0 +1,81 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VarhaVideo from '../../components/varha/VarhaVideo.astro';
+import ArticleAiBadge from '../../components/article/ArticleAiBadge.astro';
+import SourceList from '../../components/article/SourceList.astro';
+import { formatDate } from '../../utils/formatDate';
+import { absoluteAssetUrl, breadcrumbJsonLd, canonicalUrl } from '../../utils/seo';
+import { getVarhaStories, varhaPath } from '../../utils/varha';
+
+export async function getStaticPaths() {
+  const stories = await getVarhaStories();
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+
+const { story } = Astro.props;
+const { data } = story;
+const { Content } = await render(story);
+const path = varhaPath(story);
+const published = data.date.toISOString();
+const modified = (data.updated ?? data.date).toISOString();
+const publisher = { '@type': 'Organization', name: 'FaktumAI', url: canonicalUrl('/') };
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: data.title,
+    description: data.description,
+    datePublished: published,
+    dateModified: modified,
+    author: publisher,
+    publisher,
+    image: [absoluteAssetUrl(data.video.shareImage)],
+    inLanguage: 'fi-FI',
+    mainEntityOfPage: canonicalUrl(path),
+  },
+  breadcrumbJsonLd([
+    { name: 'Etusivu', path: '/' },
+    { name: 'Varha', path: '/varha/' },
+    { name: data.title, path },
+  ]),
+];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  path={path}
+  translated={false}
+  ogType="article"
+  ogImage={data.video.shareImage}
+  ogImageWidth={1200}
+  ogImageHeight={675}
+  ogImageAlt={data.video.alt}
+  publishedTime={published}
+  modifiedTime={modified}
+  jsonLd={jsonLd}
+>
+  <article class="container-site py-10 lg:py-14">
+    <header class="max-w-4xl">
+      <p class="mb-4 text-sm"><a href="/varha/" class="text-cyan-400 hover:underline">← Kaikki Varha-jutut</a></p>
+      <h1 class="font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{data.title}</h1>
+      <p class="mt-4 text-xl text-[var(--color-text-dim)]">{data.description}</p>
+      <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+        <div class="flex gap-2"><dt class="text-[var(--color-text-dim)]">Julkaistu</dt><dd><time datetime={published}>{formatDate(data.date)}</time></dd></div>
+        <div class="flex gap-2"><dt class="text-[var(--color-text-dim)]">Tieto on</dt><dd>{data.evidence}</dd></div>
+        <div class="flex gap-2"><dt class="text-[var(--color-text-dim)]">Data</dt><dd>{data.dataPeriod}</dd></div>
+      </dl>
+    </header>
+
+    <div class="my-8"><VarhaVideo video={data.video} /></div>
+
+    <div class="prose-faktum mx-auto max-w-3xl"><Content /></div>
+
+    <div class="mx-auto max-w-3xl">
+      <SourceList sources={data.sources} locale="fi" />
+      <div class="mt-10"><ArticleAiBadge locale="fi" aiAssistance={data.aiAssistance} commercialDisclosure={data.commercialDisclosure} /></div>
+      <p class="text-sm text-[var(--color-text-dim)]">Sivun tekee FaktumAI. Se ei ole Varhan palvelu.</p>
+    </div>
+  </article>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  video: CollectionEntry<'varha'>['data']['video'];
+}
+
+const { video } = Astro.props;
+---
+
+<figure class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
+  <video
+    data-varha-video
+    class="block aspect-video w-full"
+    width="1920"
+    height="1080"
+    poster={video.poster}
+    aria-label={video.alt}
+    muted
+    loop
+    playsinline
+    controls
+    preload="metadata"
+  >
+    <source src={video.av1} type='video/mp4; codecs="av01.0.08M.08"' />
+    <source src={video.h264} type="video/mp4" />
+    <img src={video.poster} alt={video.alt} width="1920" height="1080" />
+  </video>
+  <figcaption class="px-4 py-3 text-sm text-[var(--color-text-dim)]">{video.caption}</figcaption>
+</figure>
+
+<script>
+  // Plays only while on screen. A reader who pauses the video, or prefers reduced motion, stays in control.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>('[data-varha-video]')) {
+      let pausedHere = true;
+      new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting && pausedHere) {
+            pausedHere = false;
+            video.play().catch(() => {});
+          } else if (!entry.isIntersecting && !video.paused) {
+            pausedHere = true;
+            video.pause();
+          }
+        },
+        { threshold: 0.25 },
+      ).observe(video);
+    }
+  }
+</script>

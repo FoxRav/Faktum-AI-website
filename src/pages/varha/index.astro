@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VarhaVideo from '../../components/varha/VarhaVideo.astro';
+import { formatDate } from '../../utils/formatDate';
+import { getVarhaStories, varhaPath } from '../../utils/varha';
+
+const [latest, ...older] = await getVarhaStories();
+const title = 'Mihin Varsinais-Suomen terveysrahat menevät?';
+const description =
+  'Seuraamme Varsinais-Suomen hyvinvointialueen eli Varhan rahaa avoimesta datasta ja näytämme sen kulun 3D-animaatioina.';
+---
+
+<BaseLayout title={title} description={description} path="/varha/" translated={false} ogImage={latest?.data.video.shareImage}>
+  <section class="container-site py-10 lg:py-14">
+    <h1 class="max-w-4xl font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{title}</h1>
+    <p class="mt-3 max-w-2xl text-lg text-[var(--color-text-dim)]">{description}</p>
+
+    {latest ? (
+      <article class="mt-10">
+        <VarhaVideo video={latest.data.video} />
+        <p class="mt-6 text-sm text-[var(--color-text-dim)]">
+          <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date)}</time> · {latest.data.evidence}
+        </p>
+        <h2 class="mt-2 max-w-4xl font-sans text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+          <a href={varhaPath(latest)} class="hover:text-cyan-300">{latest.data.title}</a>
+        </h2>
+        <p class="mt-3 max-w-3xl text-lg text-[var(--color-text-dim)]">{latest.data.description}</p>
+        <a href={varhaPath(latest)} class="btn-primary mt-6 min-h-11">Lue juttu</a>
+      </article>
+    ) : (
+      <p class="mt-10 text-[var(--color-text-dim)]">Juttuja ei ole vielä julkaistu.</p>
+    )}
+
+    {older.length > 0 && (
+      <section class="mt-16">
+        <h2 class="font-sans text-2xl font-bold">Aiemmat jutut</h2>
+        <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {older.map((story) => (
+            <li>
+              <a href={varhaPath(story)} class="card block h-full overflow-hidden">
+                <img src={story.data.video.shareImage} alt="" width="1200" height="675" loading="lazy" class="aspect-video w-full object-cover" />
+                <span class="block p-4">
+                  <span class="block text-sm text-[var(--color-text-dim)]">{formatDate(story.data.date)} · {story.data.evidence}</span>
+                  <span class="mt-1 block font-semibold">{story.data.title}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="mt-16 max-w-3xl border-t border-[var(--color-border)] pt-6 text-sm text-[var(--color-text-dim)]">
+      Sivun tekee FaktumAI. Se ei ole Varhan palvelu. Laskelmat ja koodi ovat avoimesti
+      <a class="text-cyan-400 underline underline-offset-2 hover:text-cyan-300" href="https://github.com/FoxRav/varha">GitHubissa</a>.
+    </p>
+  </section>
+</BaseLayout>
