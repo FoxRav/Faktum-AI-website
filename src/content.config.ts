@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { AREAS } from './data/areas';
 
 const articleSchema = z.object({
   title: z.string(),
@@ -91,10 +92,11 @@ const toolsEn = defineCollection({
   schema: articleSchema,
 });
 
-/** Varha section: public health care money in Southwest Finland. Finnish only. */
-const varha = defineCollection({
-  loader: glob({ base: './src/content/varha', pattern: '**/*.{md,mdx}' }),
+/** Julkinen raha: where public money goes, by wellbeing services county and city. Finnish only. */
+const publicMoney = defineCollection({
+  loader: glob({ base: './src/content/julkinen-raha', pattern: '**/*.{md,mdx}' }),
   schema: articleSchema.extend({
+    area: z.enum(AREAS.map((a) => a.slug) as [string, ...string[]]),
     evidence: z.enum(['vahvistettu', 'laskettu', 'todennäköinen', 'avoin']),
     dataPeriod: z.string(),
     video: z.object({
@@ -104,12 +106,14 @@ const varha = defineCollection({
       shareImage: z.string(),
       alt: z.string(),
       caption: z.string(),
+      captions: z.string().optional(),
+      narrated: z.boolean().default(false),
     }),
   }),
 });
 
 export const collections = {
-  varha,
+  publicMoney,
   news,
   analysis,
   interviews,

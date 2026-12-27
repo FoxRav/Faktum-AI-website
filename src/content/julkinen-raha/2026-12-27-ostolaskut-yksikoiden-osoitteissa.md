@@ -2,7 +2,8 @@
 title: Vain 5,5 prosenttia Varhan ostolaskuista löytää yksikön osoitteeseen
 description: Varha sai vuonna 2025 ostolaskuja 1 792,5 miljoonalla eurolla. Niistä 99,4 miljoonaa voi yhdistää sairaalaan, terveysasemaan tai hoivakotiin, jonka osoite on julkinen.
 date: 2026-12-27T12:00:00+02:00
-category: Varha
+category: Julkinen raha
+area: varsinais-suomi
 status: published
 evidence: laskettu
 dataPeriod: vuosi 2025

@@ -2,7 +2,8 @@
 title: Varhan ostolaskut kasvoivat 205 miljoonaa, ja 90 prosenttia kasvusta on lainojen maksua
 description: Laskut kasvoivat 1 587,7 miljoonasta 1 792,5 miljoonaan euroon vuosina 2023–2025. Kun Kuntarahoitus ja eläkevakuuttaja Keva jätetään pois, muut laskut pienenivät 6,3 miljoonaa.
 date: 2026-12-27T17:15:00+02:00
-category: Varha
+category: Julkinen raha
+area: varsinais-suomi
 status: published
 evidence: laskettu
 dataPeriod: vuodet 2023–2025

@@ -203,6 +203,8 @@ export interface NavItem {
   href: string;
   label: string;
   highlight?: boolean;
+  /** Other path prefixes that belong to the same tab. */
+  also?: string[];
 }
 
 export function getNavItems(locale: Locale): NavItem[] {
@@ -211,8 +213,8 @@ export function getNavItems(locale: Locale): NavItem[] {
     { href: categoryPath(locale, 'projects'), label: t(locale, 'navProjects') },
     { href: categoryPath(locale, 'about'), label: t(locale, 'navAbout') },
     { href: categoryPath(locale, 'news'), label: t(locale, 'navNews') },
-    // The Varha section is published in Finnish only.
-    ...(locale === 'fi' ? [{ href: '/varha/', label: 'Varha' }] : []),
+    // The public money section is published in Finnish only.
+    ...(locale === 'fi' ? [{ href: '/julkinen-raha/', label: 'Julkinen raha', also: ['/varha/'] }] : []),
     { href: contactPath(locale), label: t(locale, 'navContact'), highlight: true },
   ];
 }

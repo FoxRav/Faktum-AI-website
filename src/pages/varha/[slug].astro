@@ -1,0 +1,11 @@
+---
+// Varha stories keep the addresses they were published at.
+import StoryPage from '../../components/publicMoney/StoryPage.astro';
+import { getMoneyStories } from '../../utils/publicMoney';
+
+export async function getStaticPaths() {
+  return (await getMoneyStories('varsinais-suomi')).map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+---
+
+<StoryPage story={Astro.props.story} />

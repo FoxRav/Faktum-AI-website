@@ -1,0 +1,20 @@
+---
+import MoneyPage from '../../../components/publicMoney/MoneyPage.astro';
+import { areaPath, type Area } from '../../../data/areas';
+import { getAreasWithCounts } from '../../../utils/publicMoney';
+
+export async function getStaticPaths() {
+  const areas = await getAreasWithCounts();
+  return areas.filter((a) => !a.path && (a.kind === 'county' || a.count > 0)).map((area) => ({ params: { area: area.slug }, props: { area } }));
+}
+
+const area: Area = Astro.props.area;
+const owner = area.kind === 'city' ? 'kaupungin' : 'hyvinvointialueen';
+---
+
+<MoneyPage
+  title={`Mihin julkinen raha menee? ${area.name}`}
+  description={`Seuraamme ${owner} rahaa julkisista lähteistä ja näytämme sen kulun 3D-animaatioina.`}
+  path={areaPath(area)}
+  area={area}
+/>

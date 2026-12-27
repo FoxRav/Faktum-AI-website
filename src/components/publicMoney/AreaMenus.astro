@@ -1,0 +1,61 @@
+---
+import { areaPath, type Area } from '../../data/areas';
+import { getAreasWithCounts } from '../../utils/publicMoney';
+
+interface Props {
+  current?: Area;
+}
+
+const { current } = Astro.props;
+// Areas with stories come first, the rest in alphabetical order.
+const areas = (await getAreasWithCounts()).sort((a, b) => Number(b.count > 0) - Number(a.count > 0));
+const menus = [
+  { label: 'Hyvinvointialueet', kind: 'county', items: areas.filter((a) => a.kind === 'county') },
+  { label: 'Kaupungit', kind: 'city', items: areas.filter((a) => a.kind === 'city' && a.count > 0) },
+].filter((menu) => menu.items.length > 0);
+const stories = (n: number) => (n === 1 ? '1 juttu' : `${n} juttua`);
+---
+
+<nav aria-label="Valitse alue" class="relative z-20 flex flex-col gap-3 sm:flex-row sm:items-start">
+  {menus.map(({ label, kind, items }) => (
+    <details name="alue" data-area-menu class="group relative sm:w-80">
+      <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 rounded-xl border-2 border-cyan-500/60 bg-[var(--color-bg-elevated)] px-4 py-2 hover:border-cyan-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 [&::-webkit-details-marker]:hidden">
+        <span class="flex flex-col">
+          <span class="text-sm text-[var(--color-text-dim)]">{label}</span>
+          <span class="text-lg font-semibold">{current?.kind === kind ? current.name : 'Valitse'}</span>
+        </span>
+        <svg class="h-5 w-5 shrink-0 text-cyan-400 transition-transform group-open:rotate-180 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m4 7 6 6 6-6" />
+        </svg>
+      </summary>
+      <ul class="mt-2 max-h-[60vh] w-full overflow-y-auto rounded-xl [color-scheme:dark] border border-[var(--color-border)] bg-[var(--color-bg-elevated)] p-2 shadow-xl sm:absolute">
+        {items.map((area) => (
+          <li>
+            <a
+              href={areaPath(area)}
+              aria-current={area.slug === current?.slug ? 'page' : undefined}
+              class="flex min-h-11 items-center justify-between gap-3 rounded-lg px-3 py-2 hover:bg-[var(--color-bg-soft)] hover:text-cyan-300 aria-[current=page]:text-cyan-300"
+            >
+              <span>{area.name}{area.note && ` (${area.note})`}</span>
+              {area.count > 0 && <span class="shrink-0 text-sm font-medium text-cyan-400">{stories(area.count)}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  ))}
+</nav>
+
+<script>
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-area-menu]')];
+  document.addEventListener('click', (event) => {
+    for (const menu of menus) if (!menu.contains(event.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const menu of menus) {
+      if (menu.open && menu.contains(document.activeElement)) menu.querySelector('summary')?.focus();
+      menu.open = false;
+    }
+  });
+</script>

@@ -20,7 +20,7 @@ FaktumAI suunnittelee ja toteuttaa verkkopalveluja, mobiilisovelluksia, sisäisi
 ## Julkaisut ja sivuston muut tiedot
 
 - [Uutiset](https://www.faktum-ai.com/uutiset/) – tekoälyuutisia, analyyseja, haastatteluja ja työkaluarvioita.
-- [Varha](https://www.faktum-ai.com/varha/) – Varsinais-Suomen hyvinvointialueen rahankäyttö avoimesta datasta, jutut ja 3D-animaatiot.
+- [Julkinen raha](https://www.faktum-ai.com/julkinen-raha/) – hyvinvointialueiden ja kaupunkien rahankäyttö avoimesta datasta, jutut ja 3D-animaatiot.
 - [Aiheet](https://www.faktum-ai.com/aiheet/) – julkaisut avainsanoittain.
 - [RSS-syöte](https://www.faktum-ai.com/rss.xml)
 - [Sivukartta](https://www.faktum-ai.com/sitemap-index.xml)

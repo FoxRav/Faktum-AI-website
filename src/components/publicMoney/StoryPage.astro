@@ -1,23 +1,25 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import VarhaArchive from '../../components/varha/VarhaArchive.astro';
-import VarhaVideo from '../../components/varha/VarhaVideo.astro';
+import StoryArchive from './StoryArchive.astro';
+import StoryVideo from './StoryVideo.astro';
 import ArticleAiBadge from '../../components/article/ArticleAiBadge.astro';
 import SourceList from '../../components/article/SourceList.astro';
 import { formatDate } from '../../utils/formatDate';
 import { absoluteAssetUrl, breadcrumbJsonLd, canonicalUrl } from '../../utils/seo';
-import { getVarhaStories, varhaPath } from '../../utils/varha';
+import { areaPath, getArea } from '../../data/areas';
+import { getMoneyStories, storyPath, type MoneyStory } from '../../utils/publicMoney';
 
-export async function getStaticPaths() {
-  const stories = await getVarhaStories();
-  return stories.map((story) => ({ params: { slug: story.id }, props: { story, others: stories.filter((s) => s !== story) } }));
+interface Props {
+  story: MoneyStory;
 }
 
-const { story, others } = Astro.props;
+const { story } = Astro.props;
+const area = getArea(story.data.area);
+const others = (await getMoneyStories()).filter((s) => s.id !== story.id);
 const { data } = story;
 const { Content } = await render(story);
-const path = varhaPath(story);
+const path = storyPath(story);
 const published = data.date.toISOString();
 const modified = (data.updated ?? data.date).toISOString();
 const publisher = { '@type': 'Organization', name: 'FaktumAI', url: canonicalUrl('/') };
@@ -37,7 +39,8 @@ const jsonLd = [
   },
   breadcrumbJsonLd([
     { name: 'Etusivu', path: '/' },
-    { name: 'Varha', path: '/varha/' },
+    { name: 'Julkinen raha', path: '/julkinen-raha/' },
+    { name: area.name, path: areaPath(area) },
     { name: data.title, path },
   ]),
 ];
@@ -59,7 +62,10 @@ const jsonLd = [
 >
   <article class="container-site py-10 lg:py-14">
     <header class="max-w-4xl">
-      <p class="mb-4 text-sm"><a href="/varha/" class="text-cyan-400 hover:underline">← Kaikki Varha-jutut</a></p>
+      <p class="mb-4 flex flex-wrap gap-x-6 text-sm">
+        <a href="/julkinen-raha/" class="text-cyan-400 hover:underline">← Mihin julkinen raha menee?</a>
+        <a href={areaPath(area)} class="text-cyan-400 hover:underline">{area.name}</a>
+      </p>
       <h1 class="font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">{data.title}</h1>
       <p class="mt-4 text-xl text-[var(--color-text-dim)]">{data.description}</p>
       <dl class="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-sm">
@@ -69,15 +75,15 @@ const jsonLd = [
       </dl>
     </header>
 
-    <div class="my-8"><VarhaVideo video={data.video} /></div>
+    <div class="my-8"><StoryVideo video={data.video} /></div>
 
     <div class="prose-faktum mx-auto max-w-3xl"><Content /></div>
 
     <div class="mx-auto max-w-3xl">
       <SourceList sources={data.sources} locale="fi" />
       <div class="mt-10"><ArticleAiBadge locale="fi" aiAssistance={data.aiAssistance} commercialDisclosure={data.commercialDisclosure} /></div>
-      <p class="text-sm text-[var(--color-text-dim)]">Sivun tekee FaktumAI. Se ei ole Varhan palvelu.</p>
-      <div class="mt-12"><VarhaArchive stories={others} title="Muut Varha-jutut" /></div>
+      <p class="text-sm text-[var(--color-text-dim)]">Sivun tekee FaktumAI. Se ei ole {area.kind === 'city' ? 'kaupungin' : 'hyvinvointialueen'} palvelu.</p>
+      <div class="mt-12"><StoryArchive stories={others} title="Muut jutut" /></div>
     </div>
   </article>
 </BaseLayout>

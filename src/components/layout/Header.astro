@@ -2,14 +2,14 @@
 import MobileMenu from './MobileMenu.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import { getLocaleFromPath } from '../../i18n/paths';
-import { getNavItems, t } from '../../i18n/ui';
+import { getNavItems, t, type NavItem } from '../../i18n/ui';
 
 const currentPath = Astro.url.pathname;
 const locale = getLocaleFromPath(currentPath);
 const nav = getNavItems(locale);
 
-function isNavActive(href: string): boolean {
-  return currentPath === href || (href !== '/' && href !== '/en/' && currentPath.startsWith(href));
+function isNavActive({ href, also = [] }: NavItem): boolean {
+  return currentPath === href || also.some((prefix) => currentPath.startsWith(prefix)) || (href !== '/' && href !== '/en/' && currentPath.startsWith(href));
 }
 ---
 
@@ -27,7 +27,7 @@ function isNavActive(href: string): boolean {
       aria-label={t(locale, 'navAriaLabel')}
     >
       {nav.map((item) => {
-        const active = isNavActive(item.href);
+        const active = isNavActive(item);
         return (
           <a
             href={item.href}

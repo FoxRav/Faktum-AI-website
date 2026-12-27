@@ -1,0 +1,13 @@
+---
+import StoryPage from '../../../components/publicMoney/StoryPage.astro';
+import { getArea } from '../../../data/areas';
+import { getMoneyStories } from '../../../utils/publicMoney';
+
+export async function getStaticPaths() {
+  return (await getMoneyStories())
+    .filter((story) => !getArea(story.data.area).path)
+    .map((story) => ({ params: { area: story.data.area, slug: story.id }, props: { story } }));
+}
+---
+
+<StoryPage story={Astro.props.story} />

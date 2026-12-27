@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AreaMenus from './AreaMenus.astro';
+import StoryArchive from './StoryArchive.astro';
+import StoryVideo from './StoryVideo.astro';
+import { getArea, type Area } from '../../data/areas';
+import { formatDate } from '../../utils/formatDate';
+import { getMoneyStories, storyPath } from '../../utils/publicMoney';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  area?: Area;
+}
+
+const { title, description, path, area } = Astro.props;
+const [latest, ...older] = await getMoneyStories(area?.slug);
+const elsewhere = latest ? [] : await getMoneyStories();
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  path={path}
+  translated={false}
+  ogImage={latest?.data.video.shareImage}
+  robots={latest ? undefined : 'noindex, follow'}
+>
+  <section class="container-site py-10 lg:py-14">
+    <h1 class="max-w-4xl font-sans text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{title}</h1>
+    <p class="mt-3 max-w-2xl text-lg text-[var(--color-text-dim)]">{description}</p>
+    <div class="mt-6"><AreaMenus current={area} /></div>
+
+    {latest ? (
+      <article class="mt-10">
+        <StoryVideo video={latest.data.video} />
+        <p class="mt-6 text-sm text-[var(--color-text-dim)]">
+          <span class="font-medium text-cyan-400">{getArea(latest.data.area).name}</span> ·
+          <time datetime={latest.data.date.toISOString()}>{formatDate(latest.data.date)}</time> · {latest.data.evidence}
+        </p>
+        <h2 class="mt-2 max-w-4xl font-sans text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+          <a href={storyPath(latest)} class="hover:text-cyan-300">{latest.data.title}</a>
+        </h2>
+        <p class="mt-3 max-w-3xl text-lg text-[var(--color-text-dim)]">{latest.data.description}</p>
+        <a href={storyPath(latest)} class="btn-primary mt-6 min-h-11">Lue juttu</a>
+      </article>
+    ) : (
+      <p class="mt-10 text-lg">Tästä alueesta ei ole vielä juttua.</p>
+    )}
+
+    <div class="mt-14"><StoryArchive stories={latest ? older : elsewhere} title={latest ? undefined : 'Jutut muilta alueilta'} /></div>
+
+    <p class="mt-10 max-w-3xl text-sm text-[var(--color-text-dim)]">
+      Sivun tekee FaktumAI. Se ei ole hyvinvointialueiden eikä kaupunkien palvelu. Laskelmat ja koodi ovat avoimesti
+      <a class="text-cyan-400 underline underline-offset-2 hover:text-cyan-300" href="https://github.com/FoxRav/varha">GitHubissa</a>.
+    </p>
+  </section>
+</BaseLayout>

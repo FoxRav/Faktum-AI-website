@@ -1,0 +1,22 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { AREAS, areaPath, getArea, type Area } from '../data/areas';
+
+export type MoneyStory = CollectionEntry<'publicMoney'>;
+
+/** Published stories, newest first. The local dev server also shows drafts. */
+export async function getMoneyStories(area?: string): Promise<MoneyStory[]> {
+  const stories = await getCollection(
+    'publicMoney',
+    ({ data }) => (import.meta.env.DEV || data.status === 'published') && (!area || data.area === area),
+  );
+  return stories.sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id));
+}
+
+export function storyPath(story: MoneyStory): string {
+  return `${areaPath(getArea(story.data.area))}${story.id}/`;
+}
+
+export async function getAreasWithCounts(): Promise<(Area & { count: number })[]> {
+  const stories = await getMoneyStories();
+  return AREAS.map((area) => ({ ...area, count: stories.filter((s) => s.data.area === area.slug).length }));
+}

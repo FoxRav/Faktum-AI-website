@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
-  video: CollectionEntry<'varha'>['data']['video'];
+  video: CollectionEntry<'publicMoney'>['data']['video'];
 }
 
 const { video } = Astro.props;
@@ -10,7 +10,7 @@ const { video } = Astro.props;
 
 <figure class="overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-elevated)]">
   <video
-    data-varha-video
+    data-story-video
     class="block aspect-video w-full"
     width="1920"
     height="1080"
@@ -24,15 +24,32 @@ const { video } = Astro.props;
   >
     <source src={video.av1} type='video/mp4; codecs="av01.0.08M.08"' />
     <source src={video.h264} type="video/mp4" />
+    {video.captions && <track kind="captions" src={video.captions} srclang="fi" label="Suomi" />}
     <img src={video.poster} alt={video.alt} width="1920" height="1080" />
   </video>
+  {video.narrated && (
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 pt-4">
+      <button type="button" class="btn-primary min-h-11" data-play-sound>Katso alusta äänen kanssa</button>
+      <span class="text-sm text-[var(--color-text-dim)]">Videossa on suomenkielinen luenta ja tekstitys.</span>
+    </div>
+  )}
   <figcaption class="px-4 py-3 text-sm text-[var(--color-text-dim)]">{video.caption}</figcaption>
 </figure>
 
 <script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-play-sound]')) {
+    button.addEventListener('click', () => {
+      const video = button.closest('figure')?.querySelector('video');
+      if (!video) return;
+      video.muted = false;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    });
+  }
+
   // Plays only while on screen. A reader who pauses the video, or prefers reduced motion, stays in control.
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const video of document.querySelectorAll<HTMLVideoElement>('[data-varha-video]')) {
+    for (const video of document.querySelectorAll<HTMLVideoElement>('[data-story-video]')) {
       let pausedHere = true;
       new IntersectionObserver(
         ([entry]) => {

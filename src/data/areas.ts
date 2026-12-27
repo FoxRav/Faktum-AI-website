@@ -1,0 +1,37 @@
+/** Areas of the "Julkinen raha" section. Every wellbeing services county is listed; a city is shown once it has a story. */
+export type AreaKind = 'county' | 'city';
+
+export interface Area {
+  slug: string;
+  name: string;
+  kind: AreaKind;
+  /** Overrides the default path, so that published addresses keep working. */
+  path?: string;
+  note?: string;
+}
+
+const counties = [
+  'Etelä-Karjala', 'Etelä-Pohjanmaa', 'Etelä-Savo', 'Itä-Uusimaa', 'Kainuu', 'Kanta-Häme', 'Keski-Pohjanmaa', 'Keski-Suomi', 'Keski-Uusimaa',
+  'Kymenlaakso', 'Lappi', 'Länsi-Uusimaa', 'Pirkanmaa', 'Pohjanmaa', 'Pohjois-Karjala', 'Pohjois-Pohjanmaa', 'Pohjois-Savo', 'Päijät-Häme',
+  'Satakunta', 'Vantaa ja Kerava', 'Varsinais-Suomi',
+];
+
+const slugify = (name: string) => name.toLowerCase().replaceAll('ä', 'a').replaceAll('ö', 'o').replaceAll(' ', '-');
+
+export const AREAS: Area[] = [
+  ...counties.map((name): Area => ({
+    slug: slugify(name),
+    name,
+    kind: 'county',
+    ...(name === 'Varsinais-Suomi' && { path: '/varha/', note: 'Varha' }),
+  })),
+  { slug: 'lapua', name: 'Lapua', kind: 'city' },
+];
+
+export const areaPath = (area: Area) => area.path ?? `/julkinen-raha/${area.slug}/`;
+
+export function getArea(slug: string): Area {
+  const area = AREAS.find((a) => a.slug === slug);
+  if (!area) throw new Error(`Unknown area: ${slug}`);
+  return area;
+}

@@ -1,9 +1,10 @@
 ---
 import { formatDate } from '../../utils/formatDate';
-import { varhaPath, type VarhaStory } from '../../utils/varha';
+import { getArea } from '../../data/areas';
+import { storyPath, type MoneyStory } from '../../utils/publicMoney';
 
 interface Props {
-  stories: VarhaStory[];
+  stories: MoneyStory[];
   title?: string;
 }
 
@@ -22,9 +23,11 @@ const { stories, title = 'Aiemmat jutut' } = Astro.props;
     <ul class="pb-3">
       {stories.map((story) => (
         <li class="border-t border-[var(--color-border)]">
-          <a href={varhaPath(story)} class="flex min-h-14 flex-col gap-x-6 gap-y-1 py-3 hover:text-cyan-300 sm:flex-row sm:items-baseline">
+          <a href={storyPath(story)} class="flex min-h-14 flex-col gap-x-6 gap-y-1 py-3 hover:text-cyan-300 sm:flex-row sm:items-baseline">
             <time class="shrink-0 text-sm text-[var(--color-text-dim)] sm:w-44" datetime={story.data.date.toISOString()}>{formatDate(story.data.date)}</time>
-            <span class="text-lg font-semibold leading-snug">{story.data.title}</span>
+            <span class="text-lg font-semibold leading-snug">
+              <span class="mr-2 text-sm font-medium text-cyan-400">{getArea(story.data.area).name}</span>{story.data.title}
+            </span>
           </a>
         </li>
       ))}

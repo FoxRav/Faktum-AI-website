@@ -13,8 +13,8 @@ const isEn = locale === 'en';
 const openLabel = isEn ? 'Open menu' : 'Avaa valikko';
 const navAriaLabel = isEn ? 'Mobile navigation' : 'Mobiilivalikko';
 
-function isNavActive(href: string): boolean {
-  return currentPath === href || (href !== '/' && href !== '/en/' && currentPath.startsWith(href));
+function isNavActive({ href, also = [] }: NavItem): boolean {
+  return currentPath === href || also.some((prefix) => currentPath.startsWith(prefix)) || (href !== '/' && href !== '/en/' && currentPath.startsWith(href));
 }
 ---
 
@@ -38,7 +38,7 @@ function isNavActive(href: string): boolean {
     aria-label={navAriaLabel}
   >
     {nav.map((item) => {
-      const active = isNavActive(item.href);
+      const active = isNavActive(item);
       return (
         <a
           href={item.href}
