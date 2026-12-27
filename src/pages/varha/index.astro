@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import VarhaArchive from '../../components/varha/VarhaArchive.astro';
 import VarhaVideo from '../../components/varha/VarhaVideo.astro';
 import { formatDate } from '../../utils/formatDate';
 import { getVarhaStories, varhaPath } from '../../utils/varha';
@@ -31,26 +32,9 @@ const description =
       <p class="mt-10 text-[var(--color-text-dim)]">Juttuja ei ole vielä julkaistu.</p>
     )}
 
-    {older.length > 0 && (
-      <section class="mt-16">
-        <h2 class="font-sans text-2xl font-bold">Aiemmat jutut</h2>
-        <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {older.map((story) => (
-            <li>
-              <a href={varhaPath(story)} class="card block h-full overflow-hidden">
-                <img src={story.data.video.shareImage} alt="" width="1200" height="675" loading="lazy" class="aspect-video w-full object-cover" />
-                <span class="block p-4">
-                  <span class="block text-sm text-[var(--color-text-dim)]">{formatDate(story.data.date)} · {story.data.evidence}</span>
-                  <span class="mt-1 block font-semibold">{story.data.title}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <div class="mt-14"><VarhaArchive stories={older} /></div>
 
-    <p class="mt-16 max-w-3xl border-t border-[var(--color-border)] pt-6 text-sm text-[var(--color-text-dim)]">
+    <p class="mt-10 max-w-3xl text-sm text-[var(--color-text-dim)]">
       Sivun tekee FaktumAI. Se ei ole Varhan palvelu. Laskelmat ja koodi ovat avoimesti
       <a class="text-cyan-400 underline underline-offset-2 hover:text-cyan-300" href="https://github.com/FoxRav/varha">GitHubissa</a>.
     </p>

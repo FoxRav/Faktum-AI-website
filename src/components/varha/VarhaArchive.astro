@@ -1,0 +1,33 @@
+---
+import { formatDate } from '../../utils/formatDate';
+import { varhaPath, type VarhaStory } from '../../utils/varha';
+
+interface Props {
+  stories: VarhaStory[];
+  title?: string;
+}
+
+const { stories, title = 'Aiemmat jutut' } = Astro.props;
+---
+
+{stories.length > 0 && (
+  <details open class="group border-y border-[var(--color-border)]">
+    <summary class="flex min-h-14 cursor-pointer list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
+      <svg class="h-5 w-5 shrink-0 text-cyan-400 transition-transform group-open:rotate-90 motion-reduce:transition-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m7 4 6 6-6 6" />
+      </svg>
+      <h2 class="font-sans text-2xl font-bold">{title}</h2>
+      <span class="text-[var(--color-text-dim)]">({stories.length})</span>
+    </summary>
+    <ul class="pb-3">
+      {stories.map((story) => (
+        <li class="border-t border-[var(--color-border)]">
+          <a href={varhaPath(story)} class="flex min-h-14 flex-col gap-x-6 gap-y-1 py-3 hover:text-cyan-300 sm:flex-row sm:items-baseline">
+            <time class="shrink-0 text-sm text-[var(--color-text-dim)] sm:w-44" datetime={story.data.date.toISOString()}>{formatDate(story.data.date)}</time>
+            <span class="text-lg font-semibold leading-snug">{story.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+)}
