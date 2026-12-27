@@ -29,9 +29,6 @@ sources:
   - title: Kuntarajat 2025, CC BY 4.0
     url: https://avoindata.suomi.fi/data/fi/dataset/kuntapohjaiset-tilastointialueet
     publisher: Tilastokeskus
-  - title: Laskelma, rajaukset ja koodi
-    url: https://github.com/FoxRav/varha/blob/main/tutkimus/yksikot.md
-    publisher: FaktumAI
 ---
 
 Loput 1 693,1 miljoonaa eivät ole kadonneet. Suurin osa on muuta kuin yksiköiden omia ostoja, tai laskusta ei näe, missä hoito annettiin.

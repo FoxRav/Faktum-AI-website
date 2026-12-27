@@ -29,9 +29,6 @@ sources:
   - title: Tilinpäätös ja toimintakertomus 2025, PDF 119, 121 ja 128
     url: https://v-shva.ims.fi/spring/public/02f27964-ac36-43d2-aa27-6aae6d40e55a/fi
     publisher: Varha
-  - title: Laskelma, rajaukset ja koodi
-    url: https://github.com/FoxRav/varha/blob/main/tutkimus/ostolaskujen-kasvu.md
-    publisher: FaktumAI
   - title: Palvelutietovaranto, palvelupaikkojen osoitteet
     url: https://avoindata.suomi.fi/data/fi/dataset/palvelutietovaranto
     publisher: Digi- ja väestötietovirasto

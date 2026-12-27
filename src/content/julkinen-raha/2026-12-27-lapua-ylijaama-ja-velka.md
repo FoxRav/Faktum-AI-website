@@ -34,8 +34,17 @@ sources:
   - title: Uuden uimahallin hankesivu
     url: https://lapua.fi/asuminen-ja-ymparisto/asuminen-ja-kiinteistot/julkinen-rakentaminen/lapuan-uusi-uimahalli/
     publisher: Lapuan kaupunki
-  - title: Kaupunginvaltuuston, kaupunginhallituksen ja teknisen lautakunnan pöytäkirjat 2022–2026
-    url: https://github.com/FoxRav/varha/blob/main/kunnat/lapua/lahteet.csv
+  - title: Kaupungin esityslistat ja pöytäkirjat
+    url: https://lapua.fi/hallinto-ja-paatoksenteko/esityslistat-ja-poytakirjat/
+    publisher: Lapuan kaupunki
+  - title: "Kaupunginhallitus 1.12.2022 § 404, uimahallin vaihtoehdot (verkkoarkisto)"
+    url: "https://web.archive.org/web/20221203025627/https://lapua.cloudnc.fi/fi-FI/Toimielimet/Kaupunginhallitus/Kokous_1122022/Uimahallin_peruskorjaus_ja_laajennus_tai(9803)"
+    publisher: Lapuan kaupunki
+  - title: "Kaupunginvaltuusto 10.6.2024 § 50, takaus (verkkoarkisto)"
+    url: "https://web.archive.org/web/20250120012413/https://lapua.cloudnc.fi/fi-FI/Toimielimet/Kaupunginvaltuusto/Kokous_1062024/Lapuan_kaupungin_takaus_Simpsionvuori_Oy(27451)"
+    publisher: Lapuan kaupunki
+  - title: "Kaupunginhallitus 19.8.2024 § 222, uimahalli (verkkoarkisto)"
+    url: "https://web.archive.org/web/20250116090636/https://lapua.cloudnc.fi/fi-FI/Toimielimet/Kaupunginhallitus/Kokous_1982024/Uuden_uimahallin_rakentaminen__uuden_jas(27887)"
     publisher: Lapuan kaupunki
   - title: Lapuan Sanomien valitus hylätty, 14.8.2025
     url: https://www.lapuansanomat.fi/uutiset/lapuan-sanomien-valitus-hylattyho-ei-voinut-arvioida-asiakirjojen-salassapitoa-6.1.73173.4a424b76a3
