@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { covers } from '../data/areas';
 
 /** Exact paths excluded from @astrojs/sitemap (index pages, thin pages). */
 const EXCLUDED_EXACT_PATHS = [
@@ -18,7 +19,8 @@ function isEmptyAreaPage(pathname: string): boolean {
   if (!area) return false;
   return !readdirSync(STORY_DIR).some((file) => {
     const text = readFileSync(new URL(file, STORY_DIR), 'utf8').replaceAll('\r', '');
-    return text.includes(`\narea: ${area}\n`) && text.includes('\nstatus: published\n');
+    const storyArea = text.match(/\narea: (\S+)\n/)?.[1];
+    return storyArea !== undefined && covers(area, storyArea) && text.includes('\nstatus: published\n');
   });
 }
 

@@ -9,7 +9,7 @@ export async function getStaticPaths() {
 }
 
 const area: Area = Astro.props.area;
-const owner = area.kind === 'city' ? 'kaupungin' : 'hyvinvointialueen';
+const owner = area.kind === 'city' ? 'kaupungin' : 'hyvinvointialueen ja alueen kaupunkien';
 ---
 
 <MoneyPage

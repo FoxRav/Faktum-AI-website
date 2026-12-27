@@ -8,6 +8,8 @@ export interface Area {
   /** Overrides the default path, so that published addresses keep working. */
   path?: string;
   note?: string;
+  /** City only: slug of the wellbeing services county it belongs to. Its stories are listed there too. */
+  county?: string;
 }
 
 const counties = [
@@ -25,8 +27,11 @@ export const AREAS: Area[] = [
     kind: 'county',
     ...(name === 'Varsinais-Suomi' && { path: '/varha/', note: 'Varha' }),
   })),
-  { slug: 'lapua', name: 'Lapua', kind: 'city' },
+  { slug: 'lapua', name: 'Lapua', kind: 'city', county: 'etela-pohjanmaa' },
 ];
+
+/** A county covers its own stories and those of its cities. */
+export const covers = (area: string, storyArea: string) => area === storyArea || getArea(storyArea).county === area;
 
 export const areaPath = (area: Area) => area.path ?? `/julkinen-raha/${area.slug}/`;
 

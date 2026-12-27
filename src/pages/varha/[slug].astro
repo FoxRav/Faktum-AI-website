@@ -4,7 +4,7 @@ import StoryPage from '../../components/publicMoney/StoryPage.astro';
 import { getMoneyStories } from '../../utils/publicMoney';
 
 export async function getStaticPaths() {
-  return (await getMoneyStories('varsinais-suomi')).map((story) => ({ params: { slug: story.id }, props: { story } }));
+  return (await getMoneyStories()).filter((story) => story.data.area === 'varsinais-suomi').map((story) => ({ params: { slug: story.id }, props: { story } }));
 }
 ---
 
