@@ -1,7 +1,8 @@
 ---
-title: "Lapuan sote-vuokrista katoaa jo yli miljoona euroa vuodessa – kaupunginhallitus esittää vielä 105 000 euron alennusta"
-description: Lapuan kaupunginhallitus esittää, että terveyskeskuksen pääomavuokra laskee noin 10 000 eurosta 1 000 euroon kuukaudessa. Kaupunginjohtaja jätti eriävän mielipiteen. Lupausta palvelujen säilymisestä ei löytynyt julkisista asiakirjoista.
+title: "Lapuan sote-vuokrista katoaa jo yli miljoona euroa vuodessa – kaupunginhallitus päätti vielä 105 000 euron alennuksesta"
+description: Lapuan kaupunginhallitus päätti laskea terveyskeskuksen pääomavuokran noin 10 000 eurosta 1 000 euroon kuukaudessa. Kaupunginjohtaja jätti eriävän mielipiteen. Lupausta palvelujen säilymisestä ei löytynyt julkisista asiakirjoista.
 date: 2026-12-30T14:36:00+02:00
+updated: 2026-12-30T16:57:00+02:00
 category: Julkinen raha
 area: lapua
 status: published
@@ -17,8 +18,14 @@ video:
   captions: /video/julkinen-raha/lapua-sote-001-v2.vtt
   narrated: true
   alt: "Animaatio Lapuan sote-taloista talvi-iltana. Kaupungin talot, joissa hyvinvointialue on vuokralla, vaihtuvat kullanvärisiksi. Entisen sairaalan ja vuodeosaston tilat, joiden vuokra on loppunut, vaihtuvat punaisiksi. Sitten näytetään kaupungintalo ja kaupunginhallituksen esitys: terveyskeskuksen pääomavuokra laskisi noin 10 000 eurosta 1 000 euroon kuukaudessa. Lopuksi näytetään terveyskeskus ja kaupungin vuoden 2027 alijäämä, 2,49 miljoonaa euroa."
-  caption: "Kullanvärisistä taloista hyvinvointialue maksaa kaupungille vuokraa. Punaisista tiloista vuokra on loppunut. Video on tietokoneanimaatio, ja selostus on tehty tekoälyäänellä."
+  caption: "Kullanvärisistä taloista hyvinvointialue maksaa kaupungille vuokraa. Punaisista tiloista vuokra on loppunut. Video on tietokoneanimaatio, ja selostus on tehty tekoälyäänellä. Video tehtiin ennen kaupungin pöytäkirjan julkaisua, joten siinä puhutaan vielä esityksestä."
 sources:
+  - title: Kaupunginhallitus 29.12.2026 § 421, pöytäkirja 20/2026, sivut 7–13
+    url: https://lapua.cloudnc.fi/download/noname/%7B5b941317-cec7-4f1b-aac8-3486af21b513%7D/525729
+    publisher: Lapuan kaupunki
+  - title: Kaupunginjohtajan eriävä mielipide 29.12.2026, § 421
+    url: https://lapua.cloudnc.fi/download/noname/%7B89cb5f09-f39d-4028-9b0c-ba1da49c176c%7D/525732
+    publisher: Lapuan kaupunki
   - title: "Lapuan kaupungilta joululahja hyvinvointialueelle, uutinen 30.12.2026 (kaupunginhallituksen päätös 29.12.2026, toissijainen lähde)"
     url: https://yle.fi/a/74-20264441
     publisher: Yle
@@ -167,59 +174,65 @@ sources:
     publisher: OpenStreetMap
 ---
 
-**Lapuan kaupunki on jo menettämässä yli miljoona euroa vuodessa sote-talojensa vuokrista. Nyt kaupunginhallitus esittää uutta alennusta: terveyskeskuksen pääomavuokra laskisi noin 10 000 eurosta 1 000 euroon kuukaudessa. Kaupunginjohtaja jätti päätökseen eriävän mielipiteen. Julkisista asiakirjoista emme löytäneet lupausta siitä, että palvelut säilyvät.**
+**Lapuan kaupunki on jo menettämässä yli miljoona euroa vuodessa sote-talojensa vuokrista. Nyt kaupunginhallitus on päättänyt uudesta alennuksesta: terveyskeskuksen pääomavuokra laskee noin 10 000 eurosta 1 000 euroon kuukaudessa. Kaupunginjohtaja jätti päätökseen eriävän mielipiteen. Julkisista asiakirjoista emme löytäneet lupausta siitä, että palvelut säilyvät.**
 
-Kaupunginhallitus teki päätöksensä ylimääräisessä kokouksessa 29. joulukuuta 2026. Kaupungin talousarvioon tarvittaisiin sitä varten 105 000 euroa lisää. Päätöksestä kertoi Yle 30. joulukuuta. Kaupungin pöytäkirjaa ei ollut julkaistu, kun tämä juttu kirjoitettiin, joten päätöksen tiedot ovat Ylen uutisesta.
+Kaupunginhallitus teki päätöksensä ylimääräisessä kokouksessa 29. joulukuuta 2026 äänin 11–0. Kaupunginvaltuustolta se pyytää alennusta varten 105 366 euron lisämäärärahan. Tiedot ovat kaupungin pöytäkirjasta, joka julkaistiin 30. joulukuuta iltapäivällä.
 
-Uusi alennus tulisi vanhan menetyksen lisäksi. Kaupungin oman laskelman mukaan sote-talojen vuokratulot pienenevät jo tehdyillä muutoksilla **1 077 818 euroa vuodessa** eli lähes 3 000 euroa joka päivä. Se on runsas kolmannes siitä vuokrasta, jonka Lapua sai hyvinvointialueelta vuonna 2025. Noin 70 prosenttia johtuu siitä, että Etelä-Pohjanmaan hyvinvointialue luopui tiloista. Loput noin 30 prosenttia johtuu siitä, että se maksaa jäljelle jääneistä tiloista vähemmän.
+*Korjaus 30.12.2026: Jutussa luki ensin, että alennus on vasta esitys, josta päättää valtuusto. Pöytäkirjan mukaan kaupunginhallitus päätti alennuksesta itse. Valtuustolta se pyytää rahat.*
+
+Uusi alennus tulee vanhan menetyksen lisäksi. Kaupungin oman laskelman mukaan sote-talojen vuokratulot pienenevät jo tehdyillä muutoksilla **1 077 818 euroa vuodessa** eli lähes 3 000 euroa joka päivä. Se on runsas kolmannes siitä vuokrasta, jonka Lapua sai hyvinvointialueelta vuonna 2025. Noin 70 prosenttia johtuu siitä, että Etelä-Pohjanmaan hyvinvointialue luopui tiloista. Loput noin 30 prosenttia johtuu siitä, että se maksaa jäljelle jääneistä tiloista vähemmän.
 
 Miljoona on menetettyä vuokraa, ei kaupungin lopullinen tappio. Tyhjästä talosta tulee vähemmän kuluja kuin käytössä olevasta. Laskelmamme mukaan vähintään noin puolta miljoonaa euroa vuodessa ei kuitenkaan voi paikata säästämällä talojen ylläpidossa.
 
-## Mitä kaupunginhallitus esittää?
+## Mitä kaupunginhallitus päätti?
 
-Terveyskeskuksen vuokrassa on kaksi osaa. Pääomavuokra lasketaan rakennuksen arvosta, ja se kattaa muun muassa poistoja ja rahoituskuluja. Ylläpitovuokra kattaa lämmityksen, sähkön, veden ja kunnossapidon. Alennus koskee vain pääomavuokraa. Terveyskeskusta ei siis luovutettaisi tuhannella eurolla kuukaudessa kaikkine kuluineen.
+Terveyskeskuksen vuokrassa on kaksi osaa. Pääomavuokra lasketaan rakennuksen arvosta, ja se kattaa muun muassa poistoja ja rahoituskuluja. Ylläpitovuokra kattaa lämmityksen, sähkön, veden ja kunnossapidon. Alennus koskee vain pääomavuokraa. Terveyskeskusta ei siis luovuteta tuhannella eurolla kuukaudessa kaikkine kuluineen.
 
-Ylen kertomat luvut täsmäävät terveyskeskuksen A- ja B-osiin eli 1 533 neliömetriin, kun vuokra lasketaan kaupungin sopimusluonnoksen neliöhinnoilla. Tämä on oma päätelmämme, ja se on tarkistettava pöytäkirjasta.
+Päätös koskee terveyskeskuksen A- ja B-osia eli 1 533 neliömetriä. Pöytäkirjan mukaan alennus annetaan tiloihin, joita hyvinvointialue tarvitsee lääkärien, hoitajien, laboratorion, fysioterapeuttien, neuvolan ja muiden terapeuttien toimintaan. Taulukon vuokrat olemme laskeneet kaupungin sopimusluonnoksen neliöhinnoilla.
 
-| Vuokra vuodessa | Nyt, € | Esitys, € |
+| Vuokra vuodessa | Ennen, € | Uusi, € |
 | --- | ---: | ---: |
 | Pääomavuokra | 117 366 | 12 000 |
 | Ylläpitovuokra | 115 527 | 115 527 |
 | **Yhteensä** | **232 893** | **127 527** |
 
-Pääomavuokra laskisi noin 90 prosenttia. Näiden tilojen koko vuokra laskisi laskelmamme mukaan noin 45 prosenttia. Erotus on 105 366 euroa vuodessa, siis hyvin lähellä esitettyä 105 000:ta euroa.
+Pääomavuokra laskee noin 90 prosenttia. Näiden tilojen koko vuokra laskee laskelmamme mukaan noin 45 prosenttia. Erotus on 105 366 euroa vuodessa. Se on sama summa, jonka kaupunginhallitus pyytää valtuustolta.
 
-Esitys ei ole vielä päätös. Siitä päättää kaupunginvaltuusto, jonka on Ylen mukaan määrä kokoontua ylimääräiseen kokoukseen tammikuun alussa. Tietoa siitä, että hyvinvointialue olisi hyväksynyt uuden vuokran, emme löytäneet. Julkista tietoa ei ole myöskään siitä, olisiko alennus pysyvä vai määräaikainen.
+Asia ei ole vielä loppuun käsitelty. Valtuustoa pyydetään merkitsemään päätös tiedoksi ja hyväksymään lisämääräraha. Valtuuston on Ylen mukaan määrä kokoontua ylimääräiseen kokoukseen tammikuun alussa. Päätökseen voi myös vaatia oikaisua. Tietoa siitä, että hyvinvointialue olisi hyväksynyt uuden vuokran, emme löytäneet. Pöytäkirjassa ei sanota, onko alennus pysyvä vai määräaikainen.
 
 ## Kaupunginjohtaja vastusti, kaupunginhallitus oli yksimielinen
 
-Ylen mukaan kaupunginhallitus oli lopulta yksimielinen, ja asiaa käsiteltiin useita tunteja. Kaupunginjohtaja jätti eriävän mielipiteen. Perusteluina olivat Ylen mukaan kaupungin alijäämäinen talousarvio, se, että hyvinvointialueelle kuuluvia kuluja siirtyisi kaupungin maksettaviksi, ja se, että kaupunki on jo joutunut hyväksymään isoja vähennyksiä. Myös kaupunginjohtaja pitää lähipalveluja tärkeinä, mutta katsoo, että kaupungin rahat on otettava huomioon.
+Kaupunginjohtaja ehdotti, että neuvotteluja jatketaan. Vuokranalennusta ehdotuksessa ei ollut. Se ei saanut yhtään ääntä: kaikki 11 paikalla ollutta kaupunginhallituksen jäsentä äänestivät ensimmäisen varapuheenjohtajan vastaesityksen eli alennuksen puolesta. Kokous kesti vajaat viisi tuntia.
 
-Samansuuntaisia perusteluja on myös kokouksen esityslistalla. Kaupunginjohtajan pohjaesitys oli jatkaa neuvotteluja. Sen mukaan tiloja ei ole perusteltua luovuttaa ilmaiseksi tai erittäin edullisesti, kun kaupungin talousarviot ovat alijäämäisiä.
+Kaupunginjohtaja jätti päätökseen eriävän mielipiteen. Sen mukaan päätös heikentää kaupungin ennestään alijäämäistä tulosta ja siirtää hyvinvointialueelle kuuluvia kustannuksia Lapuan maksettavaksi. Myös kaupunginjohtaja pitää lähipalvelujen säilymistä tärkeänä.
+
+Kaupunginjohtaja viittaa myös asian esittelytekstiin. Sen mukaan tiloja ei ole perusteltua luovuttaa ilmaiseksi tai erittäin edullisesti, kun kaupungin talousarviot ovat alijäämäisiä.
+
+Kaupunginhallitus perusteli päätöstään sillä, että hyvinvointialueen arviointimenettely voi heikentää palveluja Lapualla merkittävästi. Pöytäkirjan mukaan kaupungin on perusteltua käyttää kaikkia lainmukaisia ja tarkoituksenmukaisia keinoja, joilla palvelujen säilymistä voi edistää.
 
 Kaupunginhallituksen puheenjohtaja perusteli alennusta Ylelle lähipalveluilla ja kuntalaisten palautteella. Hyvinvointialueella on yhä säästöjä löydettävänä, ja Lapua haluaa auttaa niiden löytämisessä ennen kuin uusia päätöksiä tehdään. Lapuan tilanne eroaa puheenjohtajan mukaan muista kunnista, koska sopimukset ovat voimassa ja palvelut jatkuvat. Puheenjohtaja myönsi myös, että kaupungin mahdollisuudet vaikuttaa hyvinvointialueen päätöksiin ovat rajalliset.
 
 ## Mitä Lapua saa vastineeksi?
 
-Kaupungin ja hyvinvointialueen julkisista asiakirjoista emme löytäneet vahvistusta sille, että vuokranalennus takaisi sote-aseman, lääkärien, hoitajien, laboratorion tai neuvolan säilymisen. Emme löytäneet myöskään ehtoa, jonka mukaan alennus päättyisi, jos palvelut lähtevät. Se ei todista, ettei ehdoista olisi puhuttu tai sovittu. Pöytäkirja voi tuoda asiaan lisää tietoa.
+Kaupungin ja hyvinvointialueen julkisista asiakirjoista emme löytäneet vahvistusta sille, että vuokranalennus takaisi sote-aseman, lääkärien, hoitajien, laboratorion tai neuvolan säilymisen. Emme löytäneet myöskään ehtoa, jonka mukaan alennus päättyisi, jos palvelut lähtevät. Kaupunginhallituksen pöytäkirjassa ei ole kumpaakaan. Se ei todista, ettei ehdoista olisi puhuttu tai sovittu.
 
 Terveyskeskuksen vuokrasopimusluonnos ei sido vuokralaista pitkään. Kumpikin osapuoli voi irtisanoa sopimuksen kuudessa kuukaudessa. Hyvinvointialue saa irtisanomisajan puitteissa myös vähentää tiloja. Palvelujen säilymisestä luonnoksessa ei puhuta. Lopullinen sopimus allekirjoitettiin kaupungin mukaan marraskuun lopulla, mutta sitä emme löytäneet julkisena.
 
 Pitkä sopimus ei näytä todennäköiseltä. Hyvinvointialueen johtaja kertoi syyskuussa 2026 arviointiryhmän kannan: hyvinvointialueen ei pidä nyt sitoutua pitkiin vuokrasopimuksiin. Arviointiryhmä on valtiovarainministeriön asettama, ja se valvoo, että hyvinvointialue saa taloutensa kuntoon.
 
-Sama ryhmä ehti ottaa kantaa myös vuokranantajien joustoon. Kolme viikkoa ennen Lapuan esitystä, 8. joulukuuta 2026, se kirjasi pöytäkirjaansa, että hajautettu palveluverkko heikentää henkilöstösäästöjä ja toiminnan hyötyjä, vaikka vuokranantajat aluksi joustaisivat tilojen hinnassa. Samalla se totesi, ettei talousarvioon voi enää lisätä toimipisteitä. Aluevaltuusto hyväksyi laajemman palveluverkon silti kuusi päivää myöhemmin.
+Sama ryhmä ehti ottaa kantaa myös vuokranantajien joustoon. Kolme viikkoa ennen Lapuan päätöstä, 8. joulukuuta 2026, se kirjasi pöytäkirjaansa, että hajautettu palveluverkko heikentää henkilöstösäästöjä ja toiminnan hyötyjä, vaikka vuokranantajat aluksi joustaisivat tilojen hinnassa. Samalla se totesi, ettei talousarvioon voi enää lisätä toimipisteitä. Aluevaltuusto hyväksyi laajemman palveluverkon silti kuusi päivää myöhemmin.
 
-Mittakaava kertoo samaa. Hyvinvointialue arvioi maksavansa vuonna 2026 vuokria 54,2 miljoonaa euroa. Lapuan uusi alennus olisi siitä 0,2 prosenttia. Pelkästään vuokralääkäreistä luopuminen Ilmajoella ja Lapualla säästäisi arviointiryhmän liitteen mukaan 615 000 euroa vuodessa.
+Mittakaava kertoo samaa. Hyvinvointialue arvioi maksavansa vuonna 2026 vuokria 54,2 miljoonaa euroa. Lapuan uusi alennus on siitä 0,2 prosenttia. Pelkästään vuokralääkäreistä luopuminen Ilmajoella ja Lapualla säästäisi arviointiryhmän liitteen mukaan 615 000 euroa vuodessa.
 
 Lapua ei ole ainoa tarjoaja. Ylen mukaan tiloja ovat tarjonneet jopa ilmaiseksi ainakin Evijärvi, Isokyrö ja Teuva, eikä hyvinvointialue ole tarttunut tarjouksiin. Teuvan osalta tarjouksen vahvistaa hyvinvointialueen oma tiedote: kunta esitti lahjoittavansa terveyskeskuksen alueen kiinteistöjä, ja aluehallitus lupasi lokakuussa ottaa kantaa vasta palveluverkkopäätösten jälkeen.
 
 ## Miksi alennus nyt, kaksi viikkoa aluevaltuuston päätöksen jälkeen?
 
-Aluevaltuusto päätti 14. joulukuuta 2026 äänin 30–29, että Lapualle jää sote-asema. Kaupunginhallitus esitti vuokranalennusta 15 päivää myöhemmin.
+Aluevaltuusto päätti 14. joulukuuta 2026 äänin 30–29, että Lapualle jää sote-asema. Kaupunginhallitus päätti vuokranalennuksesta 15 päivää myöhemmin.
 
 Aluevaltuuston päätös ei kuitenkaan ratkaissut kaikkea. Hyvinvointialue kertoi kaupungille 17. joulukuuta valmistelevansa rinnakkain kahta vaihtoehtoa: valtuuston päätöstä ja arviointiryhmän esitystä. Arviointiryhmän esityksessä Lapuan sote-keskuksen toiminta päättyy ja palvelut siirtyvät Seinäjoelle. Lapualle jäisi toistaiseksi hoitajan vastaanotto, mielenterveys- ja riippuvuuspalveluja, sosiaalityötä ja hammashoitola. Tiloista neuvotellaan seuraavan kerran 15. tammikuuta 2027, ja arviointiryhmä kokoontuu 18. tammikuuta.
 
-Kaupunginhallitus esittää siis alennusta, ennen kuin on varmaa, mitä palveluja Lapualle jää.
+Kaupunginhallitus päätti siis alennuksesta, ennen kuin on varmaa, mitä palveluja Lapualle jää.
 
 ## Miten oli ennen hyvinvointialueita?
 
@@ -269,7 +282,7 @@ Etelä-Pohjanmaan hyvinvointialue jätti osan Lapuan sote-talojen vuoden 2026 vu
 | 14.12.2026 | Aluevaltuusto hyväksyy äänin 30–29 muutosesityksen, jossa Lapuan sote-keskuksen tilalle tulee sote-asema. |
 | 17.12.2026 | Hyvinvointialue kertoo kaupungille valmistelevansa kahta vaihtoehtoa rinnakkain. |
 | 21.12.2026 | Kaupunginvaltuuston puheenjohtaja esittää, että kaupunki selvittää ilmaisia tai erittäin edullisia tiloja. |
-| 29.12.2026 | Kaupunginhallitus esittää terveyskeskuksen pääomavuokran laskua noin 10 000 eurosta 1 000 euroon kuukaudessa. Kaupunginjohtaja jättää eriävän mielipiteen. |
+| 29.12.2026 | Kaupunginhallitus päättää äänin 11–0 laskea terveyskeskuksen pääomavuokran noin 10 000 eurosta 1 000 euroon kuukaudessa. Kaupunginjohtaja jättää eriävän mielipiteen. |
 
 Kaupungin asiakirjoista ei selviä, milloin maksamatta jätetyt vuokrat maksettiin.
 
@@ -287,11 +300,11 @@ Varoitus koski siis yhtiötä, johon taloja ei koskaan siirretty. Se ei kerro, p
 
 ## Vuokralainen määräsi vuokran prosentin
 
-Ennen joulukuun esitystä pääomavuokra oli laskenut jo kerran. Siirtymäkaudella pääomavuokra oli asetuksen mukaan kuusi prosenttia rakennuksen teknisestä arvosta. Kaupungin mukaan uuden prosentin määritti hyvinvointialueen aluehallitus: neljä. Kuusi prosenttia jäi asumispalvelujen taloihin, kuten Hopearinteeseen.
+Ennen joulukuun päätöstä pääomavuokra oli laskenut jo kerran. Siirtymäkaudella pääomavuokra oli asetuksen mukaan kuusi prosenttia rakennuksen teknisestä arvosta. Kaupungin mukaan uuden prosentin määritti hyvinvointialueen aluehallitus: neljä. Kuusi prosenttia jäi asumispalvelujen taloihin, kuten Hopearinteeseen.
 
 Laki olisi antanut hyvinvointialueen jatkaa vanhaa sopimusta vuoden 2026 loppuun. Se ei käyttänyt mahdollisuutta.
 
-Uusi esitys veisi terveyskeskuksen prosentin laskelmamme mukaan neljästä noin 0,4:ään.
+Uusi päätös vie terveyskeskuksen prosentin laskelmamme mukaan neljästä noin 0,4:ään.
 
 ## Tästä miljoona katoaa
 
@@ -330,15 +343,15 @@ Näitä lukuja ei pidä laskea yhteen valmiiksi menetykseksi. Ne ovat eri asioit
 | Summa vuodessa | Mitä se on? | Tila |
 | ---: | --- | --- |
 | 1 077 818 € | Tilat, joista hyvin­vointi­alue luopui, ja vuoden 2026 alennus | toteutettu, kaupungin laskelma täydestä vuodesta |
-| 105 000 € | Terveys­keskuksen uusi pääoma­vuokran alennus | kaupungin­hallituksen esitys |
+| 105 366 € | Terveys­keskuksen uusi pääoma­vuokran alennus | kaupungin­hallituksen päätös, rahat pyydetään valtuustolta |
 | 114 334 € | Terveys­keskuksen ja neuvolan tilojen tiivistäminen | suunnitelma, ei päätöstä |
 | 232 893 € | A- ja B-osan antaminen ilmaiseksi | vaihtoehto, jota esityslista vastusti |
 
 ## Kestääkö alennus kaupungin omat perustelut?
 
-Kaupungin esityslistan mukaan sote-tilojen hinnan pitää olla markkinaperusteinen, kun siirtymäaika päättyy vuoden 2026 lopussa. Vuokrassa pitää sen mukaan ottaa huomioon kaikki kulut, poistot ja rahoituskulut sekä kohtuullinen tuotto. Miten 1 000 euroa kuukaudessa täyttää vaatimuksen, sitä emme löytäneet julkisista asiakirjoista. Pöytäkirja voi antaa vastauksen.
+Kaupungin esityslistan mukaan sote-tilojen hinnan pitää olla markkinaperusteinen, kun siirtymäaika päättyy vuoden 2026 lopussa. Vuokrassa pitää sen mukaan ottaa huomioon kaikki kulut, poistot ja rahoituskulut sekä kohtuullinen tuotto. Miten 1 000 euroa kuukaudessa täyttää vaatimuksen, sitä emme löytäneet julkisista asiakirjoista. Vastausta ei ole myöskään pöytäkirjassa. Sen esittelytekstin mukaan kuntalaki ei mahdollista markkinaehtoisuudesta luopumista. Kaupunginhallitus vetosi päätöksessään saman lain kohtaan, jonka mukaan kunta edistää asukkaidensa hyvinvointia ja alueensa elinvoimaa.
 
-Kaupunki maksaa samaan aikaan terveyskeskuksen korjauksia. Valtuusto myönsi syyskuussa 325 000 euroa ilmavuotojen, kuitulähteiden ja kosteusongelmien korjaamiseen ja otti rahat tiehöylän määrärahasta. Lokakuun suunnittelukokouksessa todettiin, että käyttöä ylläpitävät korjaukset ovat kaupungin kustannuksia. Esitetyllä pääomavuokralla 325 000 euron kerääminen veisi 27 vuotta. Nykyisellä se veisi vajaat kolme.
+Kaupunki maksaa samaan aikaan terveyskeskuksen korjauksia. Valtuusto myönsi syyskuussa 325 000 euroa ilmavuotojen, kuitulähteiden ja kosteusongelmien korjaamiseen ja otti rahat tiehöylän määrärahasta. Lokakuun suunnittelukokouksessa todettiin, että käyttöä ylläpitävät korjaukset ovat kaupungin kustannuksia. Uudella pääomavuokralla 325 000 euron kerääminen vie 27 vuotta. Vanhalla se olisi vienyt vajaat kolme.
 
 Myös kirjanpidossa on riski. Terveyskeskuksen arvo kaupungin taseessa on noin kolme miljoonaa euroa. Jos talon tuotto jää pysyvästi arvoa pienemmäksi, kaupungin on kirjattava arvoa alas, ja se näkyy tappiona. Tietoa siitä, että alaskirjauksesta olisi päätetty, emme löytäneet.
 
@@ -350,7 +363,7 @@ Laskelma puuttuu myös toisesta suunnasta. Lapuan terveyskeskuksen pitkän ajan 
 
 ## Laskiko kaupunki saman rahan kahdesti?
 
-Tämä laskelma koskee eri vaihtoehtoa kuin kaupunginhallituksen esitys: sitä, että tilat annettaisiin hyvinvointialueelle kokonaan ilmaiseksi. Lapuan valtuuston puheenjohtaja esitti 21. joulukuuta 2026, että kaupunki selvittää ilmaisia tai erittäin edullisia tiloja. Kaupunginhallituksen kokouksen esityslista torjui ajatuksen. Sen mukaan ilmaiset tilat kasvattaisivat kaupungin alijäämää lähes puoli miljoonaa euroa vuodessa.
+Tämä laskelma koskee eri vaihtoehtoa kuin kaupunginhallituksen päätös: sitä, että tilat annettaisiin hyvinvointialueelle kokonaan ilmaiseksi. Lapuan valtuuston puheenjohtaja esitti 21. joulukuuta 2026, että kaupunki selvittää ilmaisia tai erittäin edullisia tiloja. Kaupunginhallituksen kokouksen esityslista torjui ajatuksen. Sen mukaan ilmaiset tilat kasvattaisivat kaupungin alijäämää lähes puoli miljoonaa euroa vuodessa.
 
 Kaupunki on laskenut yhteen terveyskeskuksen tilojen vuokran, 232 893 euroa, ja arviolta saman verran kustannuksia, jotka se maksaisi hyvinvointialueen puolesta. Vuokrassa on kuitenkin jo mukana ylläpidon osuus, ja ylläpidon laskut kaupunki maksaa jo nyt.
 
@@ -421,4 +434,4 @@ Hyvinvointialue sanoo jääneensä vuonna 2025 lisäksi vaille noin 15 miljoonaa
 5. Hakeeko Lapua valtiolta korvausta ennen vuoden 2027 loppua?
 6. Paljonko tyhjien talojen lämmitys, huolto ja purkaminen maksavat, ja kuka ne maksaa?
 
-Lapua taipui jo kerran, jotta palvelut säilyisivät. Vuokra laski heti. Palveluista ei ole vieläkään varmuutta. Nyt valtuuston päätettäväksi tulee uusi alennus.
+Lapua taipui jo kerran, jotta palvelut säilyisivät. Vuokra laski heti. Palveluista ei ole vieläkään varmuutta. Nyt vuokra laskee taas, ja valtuustolta pyydetään siihen rahat.
