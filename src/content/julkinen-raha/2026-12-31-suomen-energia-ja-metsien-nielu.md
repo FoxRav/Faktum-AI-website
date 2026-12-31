@@ -10,11 +10,11 @@ dataPeriod: energia ja päästöt 2025, päästöjen kehitys 1990–2025, hiilij
 aiAssistance: substantial
 needsFactCheck: false
 video:
-  av1: /video/julkinen-raha/eurooppa-energia-001.av1.mp4
-  h264: /video/julkinen-raha/eurooppa-energia-001.h264.mp4
-  poster: /video/julkinen-raha/eurooppa-energia-001.webp
-  shareImage: /video/julkinen-raha/eurooppa-energia-001-jako.jpg
-  captions: /video/julkinen-raha/eurooppa-energia-001.vtt
+  av1: /video/julkinen-raha/eurooppa-energia-001-v2.av1.mp4
+  h264: /video/julkinen-raha/eurooppa-energia-001-v2.h264.mp4
+  poster: /video/julkinen-raha/eurooppa-energia-001-v2.webp
+  shareImage: /video/julkinen-raha/eurooppa-energia-001-v2-jako.jpg
+  captions: /video/julkinen-raha/eurooppa-energia-001-v2.vtt
   narrated: true
   alt: "Animaatio: sähkö kulkee eri väreinä EU-maiden voimajohtoja pitkin. EU:n ulkopuoliset maat ovat ruskeita. Kamera sukeltaa Suomeen, nousee takaisin Euroopan ylle ja vertaa maiden energiaa pylväinä. Lopussa oranssit nuolet näyttävät, miltä mailta EU ostaa energiaa. Suomessa tuotetusta sähköstä 97 prosenttia on fossiilitonta, ja Suomi kuluttaa asukasta kohti eniten energiaa koko EU:ssa."
   caption: "Video vertaa Suomen energiaa muihin EU-maihin. Johdon väri kertoo, miten sähkö on tehty lähiseudulla. Ruskeat maat eivät kuulu EU:hun. Selostus on tehty tekoälyäänellä."
@@ -307,7 +307,7 @@ Rahassa tärkeintä ei kuitenkaan ole sähkö. EU osti Norjasta tammi–lokakuus
 
 ## Pilaako Suomi siis maailmaa?
 
-Maailma päästää Suomen koko vuoden hiilidioksidin **alle seitsemässä tunnissa**. Suomen osuus maailman hiilidioksidipäästöistä oli vuonna 2025 noin 0,075 prosenttia: 29 miljoonaa tonnia 39 miljardista.
+Maailman hiilidioksidipäästöistä **alle tuhannesosa** tulee Suomesta. Vuonna 2025 koko maailman päästöt olivat noin 39 000 miljoonaa tonnia ja Suomen 29 miljoonaa. Suomen osuus oli siis noin 0,075 prosenttia.
 
 Pieni osuus johtuu siitä, että suomalaisia on vähän. Asukasta kohti hiilidioksidia syntyy Suomessa 5,2 tonnia vuodessa, maailmassa keskimäärin 4,7.
 
