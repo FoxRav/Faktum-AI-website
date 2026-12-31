@@ -9,12 +9,16 @@ export async function getStaticPaths() {
 }
 
 const area: Area = Astro.props.area;
-const owner = area.kind === 'city' ? 'kaupungin' : 'hyvinvointialueen ja alueen kaupunkien';
+const description = {
+  county: 'Seuraamme hyvinvointialueen ja alueen kaupunkien rahaa julkisista lähteistä ja näytämme sen kulun 3D-animaatioina.',
+  city: 'Seuraamme kaupungin rahaa julkisista lähteistä ja näytämme sen kulun 3D-animaatioina.',
+  europe: 'Vertaamme EU-maiden energiaa, päästöjä ja rahaa julkisista lähteistä ja näytämme ne 3D-animaatioina.',
+}[area.kind];
 ---
 
 <MoneyPage
   title={`Mihin julkinen raha menee? ${area.name}`}
-  description={`Seuraamme ${owner} rahaa julkisista lähteistä ja näytämme sen kulun 3D-animaatioina.`}
+  description={description}
   path={areaPath(area)}
   area={area}
 />

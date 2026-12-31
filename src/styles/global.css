@@ -109,11 +109,11 @@
     }
 
     & table {
-      @apply my-6 w-full overflow-hidden rounded-xl border border-[var(--color-border)] text-sm;
+      @apply my-6 w-full overflow-hidden rounded-xl border border-[var(--color-border)] text-sm max-sm:block max-sm:overflow-x-auto;
     }
 
     & th {
-      @apply bg-[var(--color-bg-soft)] px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[var(--color-text-dim)];
+      @apply bg-[var(--color-bg-soft)] px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-[var(--color-text-dim)] max-sm:px-2 max-sm:tracking-normal max-sm:normal-case max-sm:hyphens-auto;
     }
 
     & th[align='right'] {
@@ -121,7 +121,11 @@
     }
 
     & td {
-      @apply border-t border-[var(--color-border)] px-4 py-3 align-top;
+      @apply border-t border-[var(--color-border)] px-4 py-3 align-top max-sm:px-2 max-sm:hyphens-auto;
+    }
+
+    & td[align='right'] {
+      @apply whitespace-nowrap;
     }
 
     & a {

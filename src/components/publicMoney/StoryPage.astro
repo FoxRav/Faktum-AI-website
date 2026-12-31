@@ -16,6 +16,7 @@ interface Props {
 
 const { story } = Astro.props;
 const area = getArea(story.data.area);
+const owner = { county: 'hyvinvointialueen', city: 'kaupungin', europe: 'EU:n' }[area.kind];
 const others = (await getMoneyStories()).filter((s) => s.id !== story.id);
 const { data } = story;
 const { Content } = await render(story);
@@ -82,7 +83,7 @@ const jsonLd = [
     <div class="mx-auto max-w-3xl">
       <SourceList sources={data.sources} locale="fi" />
       <div class="mt-10"><ArticleAiBadge locale="fi" aiAssistance={data.aiAssistance} commercialDisclosure={data.commercialDisclosure} /></div>
-      <p class="text-sm text-[var(--color-text-dim)]">Sivun tekee FaktumAI. Se ei ole {area.kind === 'city' ? 'kaupungin' : 'hyvinvointialueen'} palvelu.</p>
+      <p class="text-sm text-[var(--color-text-dim)]">Sivun tekee FaktumAI. Se ei ole {owner} palvelu.</p>
       <div class="mt-12"><StoryArchive stories={others} title="Muut jutut" /></div>
     </div>
   </article>

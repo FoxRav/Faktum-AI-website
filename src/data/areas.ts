@@ -1,5 +1,5 @@
-/** Areas of the "Julkinen raha" section. Every wellbeing services county is listed; a city is shown once it has a story. */
-export type AreaKind = 'county' | 'city';
+/** Areas of the "Julkinen raha" section. Every wellbeing services county is listed; other areas are shown once they have a story. */
+export type AreaKind = 'county' | 'city' | 'europe';
 
 export interface Area {
   slug: string;
@@ -28,6 +28,7 @@ export const AREAS: Area[] = [
     ...(name === 'Varsinais-Suomi' && { path: '/varha/', note: 'Varha' }),
   })),
   { slug: 'lapua', name: 'Lapua', kind: 'city', county: 'etela-pohjanmaa' },
+  { slug: 'eurooppa', name: 'Eurooppa', kind: 'europe' },
 ];
 
 /** A county covers its own stories and those of its cities. */
